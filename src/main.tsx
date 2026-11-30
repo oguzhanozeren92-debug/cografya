@@ -14,6 +14,21 @@ import { Capacitor } from '@capacitor/core';
 // undisclosed admin interface inside the iOS/Android App Store binaries.
 const adminRoute = !Capacitor.isNativePlatform() && window.location.hash === '#admin';
 
+// iOS klavyesi kapandıktan sonra WKWebView sayfayı kaymış bırakabiliyor
+// (takma ad yazınca ekran "öyle kalıyordu"). Odak bir yazı alanından çıkıp
+// başka bir alana geçmediyse, sayfanın kaymış kısmını sıfırlıyoruz.
+if (Capacitor.getPlatform() === 'ios') {
+  document.addEventListener('focusout', () => {
+    window.setTimeout(() => {
+      const active = document.activeElement;
+      if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) return;
+      const root = document.scrollingElement ?? document.documentElement;
+      const pageFits = root.scrollHeight <= window.innerHeight + 1;
+      if (pageFits && (window.scrollX !== 0 || window.scrollY !== 0)) window.scrollTo(0, 0);
+    }, 120);
+  });
+}
+
 class AppStartupBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
 

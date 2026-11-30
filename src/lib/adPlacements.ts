@@ -24,8 +24,8 @@ function interstitialUnit(): Unit | null {
   return { adId: value.trim(), isTesting };
 }
 
-const MIN_GAMES_BETWEEN_ADS = 3;
-const MIN_MS_BETWEEN_ADS = 6 * 60 * 1000;
+const MIN_GAMES_BETWEEN_ADS = 2;
+const MIN_MS_BETWEEN_ADS = 3 * 60 * 1000;
 let gamesSinceAd = 0;
 let lastInterstitialAt = 0;
 let interstitialReady = false;
@@ -64,8 +64,8 @@ export function preloadGameBreakAd(): Promise<void> {
 
 /**
  * Call ONLY when an actual game/5-round match/10-question daily challenge finishes.
- * First two completed games are always ad-free; then at most one per three
- * completions AND six minutes. Nothing appears if SDK hasn't preloaded an ad.
+ * First completed game is always ad-free; then at most one per two
+ * completions AND three minutes. Nothing appears if SDK hasn't preloaded an ad.
  */
 export function onGameFinished(): void {
   if (!Capacitor.isNativePlatform()) return;

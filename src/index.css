@@ -1419,3 +1419,16 @@
 .geo-reward-toast { animation: geoRewardReveal .42s ease-out both; }
 @keyframes geoRewardReveal { from { opacity:0; transform:translate(-50%,-14px) scale(.9); } to { opacity:1; transform:translate(-50%,0) scale(1); } }
 @media (prefers-reduced-motion:reduce) { .geo-star-pop,.geo-reward-toast { animation:none; } }
+
+/*
+  iOS, 16px'ten küçük yazı alanına dokunulunca sayfayı otomatik yakınlaştırır
+  ve WKWebView çoğu zaman eski ölçeğe dönmez (takma ad ekranında ekran
+  "yaklaşıp öyle kalıyordu"). Yalnız iOS'ta form alanlarını 16px yapıyoruz.
+*/
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
