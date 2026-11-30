@@ -44,7 +44,13 @@ function travelProgress(t: number): number {
   return coastShare + (1 - coastShare) * (1 - Math.pow(1 - s, 3));
 }
 
+type Viewport = { k: number; ox: number; oy: number; dpr: number };
+
 export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
+  // React state only drives the light SVG overlay (target country + reticle).
+  // The heavy globe (177 countries) is drawn imperatively on a canvas so that
+  // the spin animation never re-renders React — this removed the stutter that
+  // appeared while the globe turned between questions on iPhone.
   const [rotation, setRotation] = useState<Rotation>([0, -20]);
   const [scale, setScale] = useState(BASE_SCALE);
   const scaleRef = useRef(BASE_SCALE);
@@ -53,6 +59,55 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
   const dragStartRef = useRef({ x: 0, y: 0 });
   const touchDistRef = useRef<number | null>(null);
   const animationRef = useRef<number | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewportRef = useRef<Viewport>({ k: 1, ox: 0, oy: 0, dpr: 1 });
+  const highlightIdRef = useRef<string | null>(null);
+
+  const graticule = useMemo(() => geoGraticule10(), []);
+  const highlight = phase === 'locking' || phase === 'question' || phase === 'feedback';
+  highlightIdRef.current = highlight && targetId ? String(targetId) : null;
+
+  const draw = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const { k, ox, oy, dpr } = viewportRef.current;
+    const currentScale = scaleRef.current;
+    const [lambda, phi] = rotationRef.current;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr);
+
+    const projection = geoOrthographic().scale(currentScale).translate(CENTER).rotate([lambda, phi, 0]);
+    const path = geoPath(projection, ctx);
+
+    ctx.beginPath();
+    ctx.arc(CENTER[0], CENTER[1], currentScale, 0, Math.PI * 2);
+    ctx.fillStyle = '#0b1329';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#1e293b';
+    ctx.stroke();
+
+    ctx.beginPath();
+    path(graticule as never);
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = '#1e293b';
+    ctx.stroke();
+
+    // All land in one path: one fill + one stroke per frame.
+    const skip = highlightIdRef.current;
+    ctx.beginPath();
+    for (const country of countries) {
+      if (skip && String(country.id) === skip) continue;
+      path(country as never);
+    }
+    ctx.fillStyle = '#1e3a8a';
+    ctx.fill();
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+  };
 
   const updateScale = (next: number) => {
     scaleRef.current = next;
@@ -64,12 +119,38 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
     setRotation(next);
   };
 
+  // Keep the canvas sharp and aligned with the SVG overlay's viewBox (meet).
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const resize = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      const k = Math.min(width, height) / SIZE;
+      viewportRef.current = { k, ox: (width - SIZE * k) / 2, oy: (height - SIZE * k) / 2, dpr };
+      draw();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Redraw after any committed state change (drag, zoom, highlight toggle).
+  useEffect(() => {
+    if (animationRef.current === null) draw();
+  });
+
   const projection = useMemo(
     () => geoOrthographic().scale(scale).translate(CENTER).rotate([rotation[0], rotation[1], 0]),
     [rotation, scale],
   );
   const pathGenerator = useMemo(() => geoPath(projection), [projection]);
-  const graticule = useMemo(() => geoGraticule10(), []);
 
   useEffect(() => {
     if (phase !== 'spinning' || !targetId) return;
@@ -112,26 +193,30 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
       // toward the country only after the rotation has finished.
       const spinT = Math.min(1, t / ZOOM_START);
       const progress = travelProgress(spinT);
-      updateRotation([
+      rotationRef.current = [
         beginning[0] + distance * progress,
         beginning[1] + (stopLatitude - beginning[1]) * progress,
-      ]);
+      ];
       if (spinT < 0.22) {
         const u = spinT / 0.22;
         const eased = u * u * (3 - 2 * u);
-        updateScale(startingScale + (BASE_SCALE - startingScale) * eased);
+        scaleRef.current = startingScale + (BASE_SCALE - startingScale) * eased;
       } else if (t < ZOOM_START) {
-        updateScale(BASE_SCALE);
+        scaleRef.current = BASE_SCALE;
       } else {
         const u = (t - ZOOM_START) / (1 - ZOOM_START);
         const eased = u * u * (3 - 2 * u);
-        updateScale(BASE_SCALE + (zoomScale - BASE_SCALE) * eased);
+        scaleRef.current = BASE_SCALE + (zoomScale - BASE_SCALE) * eased;
       }
+      draw();
       if (t < 1) {
         animationRef.current = requestAnimationFrame(frame);
       } else if (!ended) {
         ended = true;
         animationRef.current = null;
+        // Commit the final camera once so the overlay lines up exactly.
+        setRotation(rotationRef.current);
+        setScale(scaleRef.current);
         onSpinEnd();
       }
     };
@@ -141,6 +226,8 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
       ended = true;
       if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
+      setRotation(rotationRef.current);
+      setScale(scaleRef.current);
     };
   }, [targetId, phase, onSpinEnd]);
 
@@ -186,48 +273,43 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
     }
   };
 
-  const highlight = phase === 'locking' || phase === 'question' || phase === 'feedback';
+  const targetFeature = useMemo(
+    () => (highlight && targetId ? countries.find(country => String(country.id) === String(targetId)) ?? null : null),
+    [highlight, targetId],
+  );
+  const targetPath = targetFeature ? pathGenerator(targetFeature as never) : null;
   const targetCenter = useMemo(() => {
-    if (!highlight || !targetId) return null;
-    const target = countries.find(country => String(country.id) === String(targetId));
-    if (!target) return null;
-    const [x, y] = pathGenerator.centroid(target as never);
+    if (!targetFeature) return null;
+    const [x, y] = pathGenerator.centroid(targetFeature as never);
     return Number.isFinite(x) && Number.isFinite(y) ? [x, y] as const : null;
-  }, [highlight, targetId, pathGenerator]);
+  }, [targetFeature, pathGenerator]);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center select-none"
       style={{ touchAction: 'none' }} onWheel={handleWheel}>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`}
-        className="w-full h-full max-w-[600px] cursor-grab active:cursor-grabbing"
-        onMouseDown={(event: MouseEvent<SVGSVGElement>) => handleStart(event.clientX, event.clientY)}
-        onMouseMove={(event: MouseEvent<SVGSVGElement>) => handleMove(event.clientX, event.clientY)}
-        onMouseUp={handleEnd} onMouseLeave={handleEnd}
-        onTouchStart={(event) => {
-          if (event.touches.length === 1) handleStart(event.touches[0].clientX, event.touches[0].clientY);
-        }}
-        onTouchMove={handleTouchMove} onTouchEnd={handleEnd}>
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={scale} fill="#0b1329" stroke="#1e293b" strokeWidth="3" />
-        <path d={pathGenerator(graticule) || ''} fill="none" stroke="#1e293b" strokeWidth="0.5" />
-        {countries.map((country, index) => {
-          const d = pathGenerator(country as never);
-          if (!d) return null;
-          const selected = highlight && String(country.id) === String(targetId);
-          return <path key={country.id ?? index} d={d}
-            fill={selected ? '#ef4444' : '#1e3a8a'}
-            stroke={selected ? '#ffdac0' : '#0f172a'}
-            strokeWidth={selected ? 1.6 : 0.5}
-            className={selected ? 'atlas-globe-country-target' : 'transition-colors duration-300'} />;
-        })}
-        {phase === 'locking' && targetCenter && (
-          <g className="atlas-globe-reticle" transform={`translate(${targetCenter[0]} ${targetCenter[1]})`}
-            fill="none" stroke="#ffe9b9" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
-            <circle className="atlas-globe-reticle-ring" r="35" />
-            <circle r="12" strokeWidth="1.3" opacity=".9" />
-            <path d="M -53 0 H -26 M 26 0 H 53 M 0 -53 V -26 M 0 26 V 53" />
-          </g>
-        )}
-      </svg>
+      <div className="relative w-full h-full max-w-[600px]">
+        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" aria-hidden="true" />
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`}
+          className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"
+          onMouseDown={(event: MouseEvent<SVGSVGElement>) => handleStart(event.clientX, event.clientY)}
+          onMouseMove={(event: MouseEvent<SVGSVGElement>) => handleMove(event.clientX, event.clientY)}
+          onMouseUp={handleEnd} onMouseLeave={handleEnd}
+          onTouchStart={(event) => {
+            if (event.touches.length === 1) handleStart(event.touches[0].clientX, event.touches[0].clientY);
+          }}
+          onTouchMove={handleTouchMove} onTouchEnd={handleEnd}>
+          {targetPath && <path d={targetPath} className="atlas-globe-country-target"
+            fill="#ef4444" stroke="#ffdac0" strokeWidth={1.6} />}
+          {phase === 'locking' && targetCenter && (
+            <g className="atlas-globe-reticle" transform={`translate(${targetCenter[0]} ${targetCenter[1]})`}
+              fill="none" stroke="#ffe9b9" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
+              <circle className="atlas-globe-reticle-ring" r="35" />
+              <circle r="12" strokeWidth="1.3" opacity=".9" />
+              <path d="M -53 0 H -26 M 26 0 H 53 M 0 -53 V -26 M 0 26 V 53" />
+            </g>
+          )}
+        </svg>
+      </div>
     </div>
   );
 };
