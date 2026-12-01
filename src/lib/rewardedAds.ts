@@ -134,20 +134,14 @@ export async function openAdPrivacyOptions(): Promise<void> {
   initialized = false;
 }
 
-/** True only for a positive native SDK reward. No reward for ad close/failure. */
-export async function watchRewardedHeartAd(): Promise<boolean> {
-  const config = getNativeRewardedUnit();
-  if (!config || !(await initializeRewardedAds())) {
-    throw new Error('Ödüllü reklam henüz kullanılamıyor.');
-  }
-  try {
-    await AdMob.prepareRewardVideoAd({ adId: config.adId, isTesting: config.isTesting });
-    const reward = await AdMob.showRewardVideoAd({ adId: config.adId });
-    return typeof reward?.amount === 'number' && reward.amount > 0;
-  } catch (error) {
-    console.warn('[Coğrafya] Ödüllü reklam tamamlanmadı', error);
-    return false;
-  }
+/**
+ * Rewarded heart on the revive screen. 'rewarded' only for a positive native
+ * SDK reward; 'dismissed' when a loaded ad was closed early; 'unavailable'
+ * when no ad could be loaded (no fill, SDK/consent not ready, offline) so the
+ * caller can still let the player continue and the button never looks broken.
+ */
+export async function watchRewardedHeartAd(): Promise<HintAdResult> {
+  return watchRewardedAdForHint();
 }
 export type HintAdResult = 'rewarded' | 'dismissed' | 'unavailable';
 
