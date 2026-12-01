@@ -147,7 +147,8 @@ jobs:
           jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore "$ks" -storepass "$ANDROID_UPLOAD_STORE_PASSWORD" \
             -keypass "$ANDROID_UPLOAD_KEY_PASSWORD" "$aab" "$ANDROID_UPLOAD_KEY_ALIAS"
-          jarsigner -verify "$aab" | head -5  # self-signed upload key: chain warnings are expected, Play re-signs
+          jarsigner -verify "$aab" > "$RUNNER_TEMP/verify.txt" 2>&1 || { cat "$RUNNER_TEMP/verify.txt"; exit 1; }
+          head -5 "$RUNNER_TEMP/verify.txt"; grep -q "jar verified" "$RUNNER_TEMP/verify.txt"  # self-signed upload key: chain warnings are expected, Play re-signs
           keytool -printcert -jarfile "$aab" | head -8
 
       - name: Upload AAB
