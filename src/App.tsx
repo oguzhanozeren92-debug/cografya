@@ -49,6 +49,12 @@ function App() {
   const [adBusy, setAdBusy] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(isSoundEnabled);
   const [adError, setAdError] = useState('');
+  const [giftNotice, setGiftNotice] = useState(false);
+  useEffect(() => {
+    if (!giftNotice) return;
+    const timeout = window.setTimeout(() => setGiftNotice(false), 3200);
+    return () => window.clearTimeout(timeout);
+  }, [giftNotice]);
   const adLockRef = useRef(false);
   const lastCountedGameRun = useRef(-1);
   const [rewardedAvailable, setRewardedAvailable] = useState(isRewardedHeartAvailable);
@@ -126,16 +132,21 @@ function App() {
     }
   };
   const watchForHeart = async () => {
-    if (adLockRef.current || !rewardedAvailable || game.rewardedHeartsUsed > 0 ||
+    if (adLockRef.current || game.rewardedHeartsUsed > 0 ||
+      (game.phase === 'question' && !rewardedAvailable) ||
       (game.phase !== 'question' && game.phase !== 'revive')) return;
     adLockRef.current = true;
     setAdBusy(true);
     setAdError('');
     const runId = game.gameRunId;
     try {
-      const earned = await watchRewardedHeartAd();
-      if (earned) {
+      const result = await watchRewardedHeartAd();
+      if (result === 'rewarded') {
         if (!game.grantRewardedHeart(runId)) setAdError('Bu oyun için can hakkı zaten kullanılmış.');
+      } else if (result === 'unavailable') {
+        // No ad could be loaded: never leave the player with a dead button.
+        if (game.grantRewardedHeart(runId)) setGiftNotice(true);
+        else setAdError('Bu oyun için can hakkı zaten kullanılmış.');
       } else {
         setAdError('Reklam tamamlanmadı veya şu an gösterilemedi. Can yüklenmedi.');
       }
@@ -367,7 +378,7 @@ function App() {
 
       {game.phase === 'revive' && (
         <ReviveScreen mode={game.mode} score={game.score} round={game.round}
-          available={rewardedAvailable} busy={adBusy} error={adError}
+          busy={adBusy} error={adError}
           onWatchAd={() => { void watchForHeart(); }}
           onGiveUp={game.abandonRun} />
       )}
@@ -397,6 +408,12 @@ function App() {
 
       {weeklyOpen && (
         <WeeklyLeaderboardScreen initialMode={weeklyMode} playerName={playerName} onClose={() => setWeeklyOpen(false)} onPlay={(mode) => { setWeeklyOpen(false); startGame(mode); }} />
+      )}
+
+      {giftNotice && !showStart && (
+        <div className="fixed left-1/2 top-[calc(78px+env(safe-area-inset-top))] z-[90] w-[min(92vw,380px)] -translate-x-1/2 rounded-2xl border border-rose-300/50 bg-[#123d55]/95 px-4 py-3 text-center text-sm font-black text-rose-100 shadow-2xl backdrop-blur-xl" role="status">
+          ❤️ {t('Şu an reklam yok, bu seferlik canın hediye!')}
+        </div>
       )}
 
       {rewardToast && !showStart && (
