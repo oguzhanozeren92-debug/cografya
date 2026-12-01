@@ -186,6 +186,8 @@ workflows:
           xcode-project use-profiles --project "$CM_BUILD_DIR/ios/App/App.xcodeproj"
           cd ios/App
           xcrun agvtool new-version -all "$BUILD_NUMBER"
+          # Live App Store version is 1.0; new builds need a higher marketing version (90062).
+          xcrun agvtool new-marketing-version "1.0.1"
       - name: Create signed TestFlight IPA
         script: |
           set -euo pipefail
