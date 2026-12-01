@@ -44,6 +44,7 @@ jobs:
       ADMOB_APP_ID_ANDROID: ${{ vars.ADMOB_APP_ID_ANDROID }}
       VITE_ADMOB_REWARDED_ANDROID_ID: ${{ vars.VITE_ADMOB_REWARDED_ANDROID_ID }}
       VITE_ADMOB_INTERSTITIAL_ANDROID_ID: ${{ vars.VITE_ADMOB_INTERSTITIAL_ANDROID_ID }}
+      ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
       ANDROID_UPLOAD_KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
       ANDROID_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
       ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
@@ -60,6 +61,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+
+      - name: Load signing bundle (single-secret option)
+        if: env.ANDROID_SIGNING_BUNDLE != '' && env.ANDROID_UPLOAD_KEYSTORE_B64 == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          # ANDROID_SIGNING_BUNDLE holds 4 lines: KEY=VALUE for the four upload-key variables.
+          while IFS= read -r line; do
+            line="${line%$'\r'}"
+            [ -n "$line" ] || continue
+            k="${line%%=*}"; v="${line#*=}"
+            case "$k" in
+              ANDROID_UPLOAD_KEYSTORE_B64|ANDROID_UPLOAD_STORE_PASSWORD|ANDROID_UPLOAD_KEY_ALIAS|ANDROID_UPLOAD_KEY_PASSWORD)
+                echo "::add-mask::$v"
+                echo "$k=$v" >> "$GITHUB_ENV" ;;
+            esac
+          done <<< "$ANDROID_SIGNING_BUNDLE"
 
       - name: Validate inputs
         shell: bash
