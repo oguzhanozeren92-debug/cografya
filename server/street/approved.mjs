@@ -889,6 +889,30 @@ export const approvedPanoramas = [
     "source": "https://commons.wikimedia.org/wiki/File:Laon_Cathedral_Interior_360x180,_Picardy,_France_-_Diliff.jpg"
   },
   {
+    "id": "peae148406d9488097210831b",
+    "sourceId": "is-gullfoss-waterfall-002",
+    "approved": true,
+    "mode": "multires",
+    "path": "panoramas/peae148406d9488097210831b",
+    "multires": {
+      "path": "/%l/%s%y_%x",
+      "fallbackPath": "/fallback/%s",
+      "extension": "jpg",
+      "tileResolution": 512,
+      "maxLevel": 3,
+      "cubeResolution": 1832
+    },
+    "country": "İzlanda",
+    "city": "Gullfoss",
+    "title": "Gullfoss Şelalesi",
+    "fact": "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.",
+    "lat": 64.326179,
+    "lng": -20.124309,
+    "artist": "G. Edward Johnson",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gullfoss_Waterfall_Iceland_360_degree_panorama_2026-02-06_09-25-21_1.jpg"
+  },
+  {
     "id": "pf323ed59af0dac8c4145d85d",
     "sourceId": "ge-kashveti-church-002",
     "approved": true,

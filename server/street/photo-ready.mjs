@@ -37,6 +37,7 @@ export const approvedPhotoIds = [
   "pddeca3721b66132159fb57d2",
   "pe8f29d659ed58c581a19ed8e",
   "pe931d477cba91a13e3a77b61",
+  "peae148406d9488097210831b",
   "pf323ed59af0dac8c4145d85d",
   "pf760c7acdb84d7f1c6785433"
 ];
