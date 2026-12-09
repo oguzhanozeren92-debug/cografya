@@ -1,8 +1,11 @@
 {
-  "date": "2026-12-08",
-  "editoriallyApprovedOutdoorPending": 3,
-  "publishedTodayPanoramas": 1,
-  "activatedTodayPanoramas": 1,
+  "date": "2026-12-09",
+  "editoriallyApprovedOutdoorPending": 2,
+  "publishedTodayPanoramas": 0,
+  "activatedTodayPanoramas": 0,
   "readyTotalPanoramas": 40,
-  "errors": []
+  "errors": [
+    "dk-copenhagen-tower-002: Command '['/usr/bin/python3', '/home/runner/work/cografya/cografya/scripts/panoramas/publish.py', '--ids', 'dk-copenhagen-tower-002']' returned non-zero exit status 1.",
+    "am-yerevan-gallery-night-002: Command '['/usr/bin/python3', '/home/runner/work/cografya/cografya/scripts/panoramas/publish.py', '--ids', 'am-yerevan-gallery-night-002']' returned non-zero exit status 1."
+  ]
 }
