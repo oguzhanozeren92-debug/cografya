@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-09T18:46:34.879Z",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T20:44:23.071Z",
   "targets": [
     {
-      "country": "Fas",
-      "city": "Marakeş",
+      "country": "Tanzanya",
+      "city": "Zanzibar (Stone Town)",
       "region": "Africa",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Bolivya",
-      "city": "La Paz",
+      "country": "Arjantin",
+      "city": "Buenos Aires",
       "region": "South America",
-      "eligible": 20,
+      "eligible": 14,
       "new": 0
     },
     {
       "country": "Çin",
-      "city": "Pekin",
+      "city": "Hong Kong",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Tayland",
-      "city": "Bangkok",
+      "country": "Vietnam",
+      "city": "Hanoi",
       "region": "Southeast Asia",
-      "eligible": 0,
+      "eligible": 20,
       "new": 0
     },
     {
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Karadağ",
-      "city": "Kotor",
+      "country": "Estonya",
+      "city": "Tallinn",
       "region": "Europe",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Meksika",
-      "city": "Mexico City",
+      "country": "ABD",
+      "city": "New York City",
       "region": "America",
       "eligible": 20,
       "new": 0
