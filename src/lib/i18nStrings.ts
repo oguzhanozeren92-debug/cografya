@@ -476,7 +476,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "iPhone reminders are scheduled. They work even when the app is closed; Focus mode may silence them.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "A test notification is scheduled in 5 seconds. Lock your phone to try it.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "You need to enable notifications in iPhone Settings.",
-    "Test bildirimi gönder": "Send test notification"
+    "Test bildirimi gönder": "Send test notification",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "The viewing terrace at Gullfoss Waterfall in Iceland."
   },
   "es": {
     "Sonraki konuma geç": "Siguiente lugar",
@@ -905,7 +906,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "Los recordatorios del iPhone están programados. Funcionan con la app cerrada; el modo Concentración puede silenciarlos.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "Se ha programado una notificación de prueba para dentro de 5 segundos. Bloquea el teléfono para comprobarlo.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "Debes activar las notificaciones en Ajustes del iPhone.",
-    "Test bildirimi gönder": "Enviar notificación de prueba"
+    "Test bildirimi gönder": "Enviar notificación de prueba",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terraza mirador de la cascada Gullfoss, en Islandia."
   },
   "de": {
     "Sonraki konuma geç": "Nächster Ort",
@@ -1334,7 +1336,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "iPhone-Erinnerungen sind geplant. Sie funktionieren auch bei geschlossener App; der Fokusmodus kann sie stummschalten.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "Eine Testmitteilung ist für in 5 Sekunden geplant. Sperre dein iPhone, um sie zu testen.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "Du musst Mitteilungen in den iPhone-Einstellungen aktivieren.",
-    "Test bildirimi gönder": "Testmitteilung senden"
+    "Test bildirimi gönder": "Testmitteilung senden",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Die Aussichtsterrasse am Gullfoss-Wasserfall in Island."
   },
   "fr": {
     "Sonraki konuma geç": "Lieu suivant",
@@ -1763,7 +1766,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "Les rappels iPhone sont programmés. Ils fonctionnent lorsque l’application est fermée ; le mode Concentration peut les masquer.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "Une notification de test est prévue dans 5 secondes. Verrouille ton téléphone pour l’essayer.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "Tu dois activer les notifications dans les réglages de l’iPhone.",
-    "Test bildirimi gönder": "Envoyer une notification de test"
+    "Test bildirimi gönder": "Envoyer une notification de test",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terrasse d'observation de la cascade de Gullfoss, en Islande."
   },
   "pt": {
     "Sonraki konuma geç": "Próximo lugar",
@@ -2192,7 +2196,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "Os lembretes do iPhone estão agendados. Funcionam com a aplicação fechada; o modo Concentração pode silenciá-los.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "Uma notificação de teste foi agendada para daqui a 5 segundos. Bloqueia o telemóvel para testar.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "Tens de ativar as notificações nas Definições do iPhone.",
-    "Test bildirimi gönder": "Enviar notificação de teste"
+    "Test bildirimi gönder": "Enviar notificação de teste",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "O terraço panorâmico da cachoeira Gullfoss, na Islândia."
   },
   "ru": {
     "Sonraki konuma geç": "Следующее место",
@@ -2621,7 +2626,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "Напоминания iPhone запланированы. Они работают даже при закрытом приложении; режим фокусирования может заглушить их.",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "Тестовое уведомление запланировано через 5 секунд. Заблокируйте телефон для проверки.",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "Необходимо включить уведомления в настройках iPhone.",
-    "Test bildirimi gönder": "Отправить тестовое уведомление"
+    "Test bildirimi gönder": "Отправить тестовое уведомление",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Смотровая площадка у водопада Гюдльфосс в Исландии."
   },
   "zh": {
     "Sonraki konuma geç": "下一个地点",
@@ -3050,7 +3056,8 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "iPhone 提醒已安排。关闭应用后仍可收到；专注模式可能将其静音。",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "测试通知将在 5 秒后发送。锁定手机以进行测试。",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "请在 iPhone 设置中开启通知权限。",
-    "Test bildirimi gönder": "发送测试通知"
+    "Test bildirimi gönder": "发送测试通知",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "冰岛古佛斯瀑布的观景台。"
   },
   "ja": {
     "Sonraki konuma geç": "次の場所",
@@ -3479,6 +3486,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "iPhone hatırlatmaları ayarlandı. Uygulama kapalıyken de çalışır; Odak modu bildirimleri sessize alabilir.": "iPhoneのリマインダーを設定しました。アプリを閉じても通知されますが、集中モードでは通知が鳴らない場合があります。",
     "5 saniye sonrasına test bildirimi ayarlandı. Telefonu kilitleyip dene.": "5秒後にテスト通知を送信します。スマートフォンをロックして確認してください。",
     "Bildirim iznini iPhone Ayarlarından açmalısın.": "iPhoneの設定で通知を許可してください。",
-    "Test bildirimi gönder": "テスト通知を送信"
+    "Test bildirimi gönder": "テスト通知を送信",
+    "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "アイスランドのグトルフォスの滝の展望テラス。"
   }
 };
