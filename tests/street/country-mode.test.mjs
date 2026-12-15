@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { approvedPanoramas } from '../../server/street/approved.mjs';
 import {
-  COUNTRY_HINTS, STREET_PLAYABLE_IDS, STREET_HINT_SCORES,
+  COUNTRY_HINTS, STREET_PLAYABLE_IDS, STREET_PLAYABLE_SOURCE_IDS, STREET_HINT_SCORES,
   scoreStreetGuess, clueForCountry, countryChoices,
 } from '../../server/street/country-mode.mjs';
 import { isPointInCountry } from '../../server/street/country-map.mjs';
@@ -45,7 +45,7 @@ test('sessions are curated, diversified and do not leak four options before hint
     assert.equal(new Set(answers).size,5);
     for(const round of rounds){
       const row=validateTicket(round.ticket);
-      assert.ok(row&&STREET_PLAYABLE_IDS.has(round.id));
+      assert.ok(row&&(STREET_PLAYABLE_IDS.has(round.id)||STREET_PLAYABLE_SOURCE_IDS.has(row.sourceId)));
       assert.equal(round.countryOptions,undefined);
       assert.equal(round.hints,undefined);
       assert.equal(round.country,undefined);
