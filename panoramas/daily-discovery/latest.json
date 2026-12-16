@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T00:59:49.507Z",
+  "generatedAt": "2026-12-16T15:54:01.736Z",
   "targets": [
     {
       "country": "Kenya",
@@ -56,7 +56,7 @@
       "city": "Barcelona",
       "region": "Europe",
       "eligible": 20,
-      "new": 1
+      "new": 0
     },
     {
       "country": "ABD",
@@ -68,44 +68,14 @@
   ],
   "regionsSearched": 9,
   "rotation": "7 underserved regions + Europe + North America",
-  "newUniqueCandidates": 1,
+  "newUniqueCandidates": 0,
   "new360Candidates": 0,
-  "newGalleryCandidates": 1,
+  "newGalleryCandidates": 0,
   "totalSeen": 959,
   "pendingReview": 959,
   "uploadedNow": 0,
   "activatedNow": 0,
   "legalNotice": "Geotag + Commons licence checks are preliminary; no image is published until full editorial approval and actual R2 verification.",
   "warnings": [],
-  "newCandidates": [
-    {
-      "key": "22bfeb2329e182fc05227ab1",
-      "title": "File:Subirachs - Macià3.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:Subirachs_-_Maci%C3%A03.jpg",
-      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Subirachs_-_Maci%C3%A03.jpg/500px-Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "countrySearchHint": "İspanya",
-      "citySearchHint": "Barcelona",
-      "continent": "Europe",
-      "priorityRegion": "Europe",
-      "sourceCoordinates": {
-        "lat": 41.386203,
-        "lng": 2.170031
-      },
-      "sourceDistanceKm": 0,
-      "photographer": "Canaan",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "width": 4000,
-      "height": 2992,
-      "aspect": 1.337,
-      "suggestedMode": "drone-gallery-photo",
-      "status": "pending_visual_and_location_review",
-      "locationVerified": false,
-      "visualReviewed": false,
-      "projectionVerified": false,
-      "licenceAttributionReviewed": false,
-      "firstSeen": "2026-12-16T00:59:49.507Z"
-    }
-  ]
+  "newCandidates": []
 }
