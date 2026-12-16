@@ -56,6 +56,12 @@
 .game-answer-grid .game-answer-tile .font-medium { min-width:0; }
 /* Reserve room for the answer-information icon after the correct answer is revealed. */
 .game-answer-grid .game-answer-tile.option-btn-correct { padding-right:48px; }
+/* On phones the two-column tile cannot fit name + tick + info icon: the tick left ~30px and
+   country names broke letter by letter. Green tile and the "Doğru!" line already show the result. */
+@media (max-width:480px) {
+  .game-answer-grid .game-answer-tile.option-btn-correct { padding-right:46px; }
+  .game-answer-grid .answer-correct-badge { display:none; }
+}
 .game-answer-grid-clue .game-answer-tile { min-height:47px; }
 @media (max-width:340px) {
   .game-answer-grid:not(.game-answer-grid-clue) { grid-template-columns:minmax(0,1fr); }
