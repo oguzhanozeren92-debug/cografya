@@ -131,7 +131,7 @@ export function QuestionPanel({
               <motion.button type="button" initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, x: isFeedback && selected && !correct ? [0, -8, 7, -4, 0] : 0, scale: isFeedback && correct ? [1, 1.035, 1] : 1 }} transition={{ duration: isFeedback ? .32 : .24, delay: isFeedback ? 0 : index * .045 }} whileTap={reduceMotion || isFeedback ? undefined : { scale: .97 }} onClick={() => !isFeedback && onAnswer(option)} disabled={isFeedback} className={classes + ' game-answer-tile' + (isClue ? ' clue-option-btn' : '') + (isFeedback && correct ? ' pr-12' : '')}>
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-medium">{localizedAnswer(option,questionType,language)}</span>
-                  {isFeedback && correct && <span className="answer-correct-badge mr-9" aria-label={t("Doğru cevap")}><Check className="h-4 w-4" strokeWidth={3.5} /></span>}
+                  {isFeedback && correct && <span className="answer-correct-badge" aria-label={t("Doğru cevap")}><Check className="h-4 w-4" strokeWidth={3.5} /></span>}
                   {isFeedback && selected && !correct && <X className="h-5 w-5 shrink-0 text-red-400" />}
                 </div>
               </motion.button>
