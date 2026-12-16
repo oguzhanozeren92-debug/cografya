@@ -1,7 +1,36 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T22:14:58.432Z",
+  "updatedAt": "2026-12-16T00:59:49.507Z",
   "pending": [
+    {
+      "key": "22bfeb2329e182fc05227ab1",
+      "title": "File:Subirachs - Macià3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Subirachs_-_Maci%C3%A03.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Subirachs_-_Maci%C3%A03.jpg/500px-Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "İspanya",
+      "citySearchHint": "Barcelona",
+      "continent": "Europe",
+      "priorityRegion": "Europe",
+      "sourceCoordinates": {
+        "lat": 41.386203,
+        "lng": 2.170031
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Canaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4000,
+      "height": 2992,
+      "aspect": 1.337,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2026-12-16T00:59:49.507Z"
+    },
     {
       "key": "880ddf55463f5a1a4b3d0140",
       "title": "File:Cloudy Saturday ride to the castle 20171104 142240 (26385444089).jpg",

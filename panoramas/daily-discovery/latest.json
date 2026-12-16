@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-14T22:14:58.432Z",
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T00:59:49.507Z",
   "targets": [
     {
-      "country": "Fas",
-      "city": "Marakeş",
+      "country": "Kenya",
+      "city": "Nairobi",
       "region": "Africa",
-      "eligible": 20,
+      "eligible": 15,
       "new": 0
     },
     {
-      "country": "Bolivya",
-      "city": "La Paz",
+      "country": "Peru",
+      "city": "Cusco",
       "region": "South America",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Çin",
-      "city": "Hong Kong",
+      "country": "Japonya",
+      "city": "Kyoto",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Singapur",
-      "city": "Singapur",
+      "country": "Vietnam",
+      "city": "Hanoi",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Bosna-Hersek",
-      "city": "Sarajevo",
+      "country": "İspanya",
+      "city": "Barcelona",
       "region": "Europe",
       "eligible": 20,
-      "new": 0
+      "new": 1
     },
     {
-      "country": "Kanada",
-      "city": "Toronto",
+      "country": "ABD",
+      "city": "New York City",
       "region": "America",
       "eligible": 20,
       "new": 0
@@ -68,14 +68,44 @@
   ],
   "regionsSearched": 9,
   "rotation": "7 underserved regions + Europe + North America",
-  "newUniqueCandidates": 0,
+  "newUniqueCandidates": 1,
   "new360Candidates": 0,
-  "newGalleryCandidates": 0,
-  "totalSeen": 958,
-  "pendingReview": 958,
+  "newGalleryCandidates": 1,
+  "totalSeen": 959,
+  "pendingReview": 959,
   "uploadedNow": 0,
   "activatedNow": 0,
   "legalNotice": "Geotag + Commons licence checks are preliminary; no image is published until full editorial approval and actual R2 verification.",
   "warnings": [],
-  "newCandidates": []
+  "newCandidates": [
+    {
+      "key": "22bfeb2329e182fc05227ab1",
+      "title": "File:Subirachs - Macià3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Subirachs_-_Maci%C3%A03.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Subirachs_-_Maci%C3%A03.jpg/500px-Subirachs_-_Maci%C3%A03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "İspanya",
+      "citySearchHint": "Barcelona",
+      "continent": "Europe",
+      "priorityRegion": "Europe",
+      "sourceCoordinates": {
+        "lat": 41.386203,
+        "lng": 2.170031
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Canaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4000,
+      "height": 2992,
+      "aspect": 1.337,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2026-12-16T00:59:49.507Z"
+    }
+  ]
 }
