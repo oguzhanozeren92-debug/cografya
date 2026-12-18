@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "globriva",
-  "updatedAt": "2026-12-17T10:58:33.335Z",
+  "updatedAt": "2026-12-18T10:34:52.062Z",
   "note": "Archived images are not published or playable until visual + factual editorial QA",
   "candidates": [
     {
@@ -1107,6 +1107,36 @@
       "imageWidth": 1280,
       "imageHeight": 739,
       "archiveVerifiedAt": "2026-11-22T12:36:32.099Z",
+      "rightsStatus": "source_metadata_checked",
+      "visualReview": false,
+      "locationReview": false,
+      "questionReview": false,
+      "published": false,
+      "playable": false
+    },
+    {
+      "id": "GB-COM-61f8f1e8a2d8991f",
+      "provider": "Wikimedia Commons",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shiva_Temples_Mrigasthali_Pashupatinath_Kathmandu_Nepal_Rajesh_Dhungana_(18).jpg",
+      "commonsTitle": "File:Shiva Temples Mrigasthali Pashupatinath Kathmandu Nepal Rajesh Dhungana (18).jpg",
+      "cameraGps": {
+        "lat": 27.7172,
+        "lng": 85.324
+      },
+      "targetCity": "Katmandu",
+      "targetCountry": "Nepal",
+      "region": "South Asia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Rajesh Dhungana",
+      "description": "Mrigasthali forest near Pashupati in Kathmandu is a very beautiful place. Although there are various temples here, especially Shiva temples and Shivalingas are many. There are even inscriptions in some Shiva temples. There are a lot of Shiv",
+      "sourceSha1": "473f35087868ad5e9590bc921f337a127f98dafa",
+      "reviewReason": "GPS belongs to camera, not necessarily the depicted landmark; city and scene require editorial validation",
+      "assetPath": "public/open-content/photos/gb-com-61f8f1e8a2d8991f.jpg",
+      "sha256": "f81429312d8a6c5e8485f4e1cd1f5494ae19834fb29c9430dae595db93f291a8",
+      "imageWidth": 1280,
+      "imageHeight": 776,
+      "archiveVerifiedAt": "2026-12-18T10:34:52.062Z",
       "rightsStatus": "source_metadata_checked",
       "visualReview": false,
       "locationReview": false,

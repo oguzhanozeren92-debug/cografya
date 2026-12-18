@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "globriva",
-  "updatedAt": "2026-12-17T10:58:33.335Z",
+  "updatedAt": "2026-12-18T10:34:52.062Z",
   "note": "Draft-only: cannot be loaded as a player question bank",
   "questions": [
     {
@@ -1283,6 +1283,32 @@
       "qaStatus": "GPS_preliminary_location_and_visual_review_required",
       "imageCandidateId": "GB-COM-c6cce19dd1498607",
       "assetPath": "public/open-content/photos/gb-com-c6cce19dd1498607.jpg",
+      "status": "review_required_not_playable",
+      "playable": false
+    },
+    {
+      "id": "GQ-61f8f1e8a2d8991f",
+      "category": "visual-geography",
+      "difficulty": "medium",
+      "question": {
+        "tr": "Bu fotoğrafın çekildiği şehrin bulunduğu ülke hangisidir?"
+      },
+      "choices": {
+        "tr": [
+          "Yeni Zelanda",
+          "Tayland",
+          "Nepal",
+          "Peru"
+        ]
+      },
+      "correctIndex": 2,
+      "explanation": {
+        "tr": "Kaynak görüntünün konum kaydı Katmandu çevresini gösteriyor; yer ve fotoğraf editör tarafından doğrulanmalıdır."
+      },
+      "factSource": "https://commons.wikimedia.org/wiki/File:Shiva_Temples_Mrigasthali_Pashupatinath_Kathmandu_Nepal_Rajesh_Dhungana_(18).jpg",
+      "qaStatus": "GPS_preliminary_location_and_visual_review_required",
+      "imageCandidateId": "GB-COM-61f8f1e8a2d8991f",
+      "assetPath": "public/open-content/photos/gb-com-61f8f1e8a2d8991f.jpg",
       "status": "review_required_not_playable",
       "playable": false
     }

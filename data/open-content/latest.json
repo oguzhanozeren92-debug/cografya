@@ -1,11 +1,13 @@
 {
   "project": "globriva",
-  "date": "2026-12-17",
-  "newArchivedImages": 0,
-  "newQuestionDrafts": 0,
-  "totalCandidates": 37,
-  "totalDrafts": 47,
-  "newIds": [],
+  "date": "2026-12-18",
+  "newArchivedImages": 1,
+  "newQuestionDrafts": 1,
+  "totalCandidates": 38,
+  "totalDrafts": 48,
+  "newIds": [
+    "GB-COM-61f8f1e8a2d8991f"
+  ],
   "warnings": [],
   "publishedNow": 0,
   "playableNow": 0
