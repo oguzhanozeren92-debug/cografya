@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18T11:05:30.475Z",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T10:36:04.863Z",
   "targets": [
     {
-      "country": "Güney Afrika",
-      "city": "Cape Town",
+      "country": "Fas",
+      "city": "Marakeş",
       "region": "Africa",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Şili",
-      "city": "Santiago",
+      "country": "Bolivya",
+      "city": "La Paz",
       "region": "South America",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Çin",
-      "city": "Hong Kong",
+      "country": "Güney Kore",
+      "city": "Seul",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Tayland",
-      "city": "Bangkok",
+      "country": "Vietnam",
+      "city": "Hanoi",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Yunanistan",
-      "city": "Athens",
+      "country": "Polonya",
+      "city": "Krakow",
       "region": "Europe",
       "eligible": 20,
-      "new": 2
+      "new": 0
     },
     {
-      "country": "Meksika",
-      "city": "Mexico City",
+      "country": "ABD",
+      "city": "New York City",
       "region": "America",
       "eligible": 20,
       "new": 0
@@ -68,73 +68,14 @@
   ],
   "regionsSearched": 9,
   "rotation": "7 underserved regions + Europe + North America",
-  "newUniqueCandidates": 2,
+  "newUniqueCandidates": 0,
   "new360Candidates": 0,
-  "newGalleryCandidates": 2,
+  "newGalleryCandidates": 0,
   "totalSeen": 961,
   "pendingReview": 961,
   "uploadedNow": 0,
   "activatedNow": 0,
   "legalNotice": "Geotag + Commons licence checks are preliminary; no image is published until full editorial approval and actual R2 verification.",
   "warnings": [],
-  "newCandidates": [
-    {
-      "key": "1c149ac60dc8354fcd1291ab",
-      "title": "File:ΑΝΑΦΙΩΤΙΚΑ 1.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_1.jpg",
-      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_1.jpg/500px-%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "countrySearchHint": "Yunanistan",
-      "citySearchHint": "Athens",
-      "continent": "Europe",
-      "priorityRegion": "Europe",
-      "sourceCoordinates": {
-        "lat": 37.98381,
-        "lng": 23.727539
-      },
-      "sourceDistanceKm": 0.1,
-      "photographer": "FANPICGEO",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "width": 3968,
-      "height": 2976,
-      "aspect": 1.333,
-      "suggestedMode": "drone-gallery-photo",
-      "status": "pending_visual_and_location_review",
-      "locationVerified": false,
-      "visualReviewed": false,
-      "projectionVerified": false,
-      "licenceAttributionReviewed": false,
-      "firstSeen": "2026-12-18T11:05:30.475Z"
-    },
-    {
-      "key": "a16c77abdbfdc9cf90f378de",
-      "title": "File:ΑΝΑΦΙΩΤΙΚΑ 3.jpg",
-      "source": "https://commons.wikimedia.org/wiki/File:%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_3.jpg",
-      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_3.jpg/500px-%CE%91%CE%9D%CE%91%CE%A6%CE%99%CE%A9%CE%A4%CE%99%CE%9A%CE%91_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "countrySearchHint": "Yunanistan",
-      "citySearchHint": "Athens",
-      "continent": "Europe",
-      "priorityRegion": "Europe",
-      "sourceCoordinates": {
-        "lat": 37.98381,
-        "lng": 23.727539
-      },
-      "sourceDistanceKm": 0.1,
-      "photographer": "FANPICGEO",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "width": 3873,
-      "height": 2905,
-      "aspect": 1.333,
-      "suggestedMode": "drone-gallery-photo",
-      "status": "pending_visual_and_location_review",
-      "locationVerified": false,
-      "visualReviewed": false,
-      "projectionVerified": false,
-      "licenceAttributionReviewed": false,
-      "firstSeen": "2026-12-18T11:05:30.475Z"
-    }
-  ]
+  "newCandidates": []
 }
