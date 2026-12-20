@@ -1,14 +1,17 @@
 {
   "project": "globriva",
-  "date": "2026-12-19",
-  "newArchivedImages": 1,
-  "newQuestionDrafts": 1,
+  "date": "2026-12-20",
+  "newArchivedImages": 0,
+  "newQuestionDrafts": 0,
   "totalCandidates": 39,
   "totalDrafts": 49,
-  "newIds": [
-    "GB-COM-36e8e8ba46e13502"
+  "newIds": [],
+  "warnings": [
+    {
+      "source": "GB-COM-5eeaf1674fb66c29",
+      "error": "Error: Invalid or too small JPEG"
+    }
   ],
-  "warnings": [],
   "publishedNow": 0,
   "playableNow": 0
 }
