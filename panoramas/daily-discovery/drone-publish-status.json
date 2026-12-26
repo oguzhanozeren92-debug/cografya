@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "eligibleReviewedAlbums": 12,
   "waitingEditorialReview": 22,
-  "publishedTodayAlbums": 0,
-  "publishedTodayPhotos": 0,
-  "readyTotalAlbums": 2,
-  "readyTotalPhotos": 6,
+  "publishedTodayAlbums": 1,
+  "publishedTodayPhotos": 3,
+  "readyTotalAlbums": 3,
+  "readyTotalPhotos": 9,
   "activated": false,
   "errors": [
     "album-024: License changed since review for File:Calle Caminito in La Boca, Buenos Aires-3.JPG. Re-review required.",
@@ -13,9 +13,8 @@
     "album-027: HTTP Error 429: Too many requests (f061ab2)",
     "album-028: HTTP Error 429: Too many requests (f061ab2)",
     "album-029: HTTP Error 429: Too many requests (f061ab2)",
-    "album-030: HTTP Error 429: Too many requests (f061ab2)",
-    "album-031: HTTP Error 429: Too many requests (f061ab2)",
-    "album-032: HTTP Error 429: Too many requests (f061ab2)",
+    "album-031: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "album-032: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
     "album-033: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
     "album-034: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
   ]

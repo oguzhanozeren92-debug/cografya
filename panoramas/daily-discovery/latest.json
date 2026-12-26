@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T12:01:30.447Z",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T11:32:59.389Z",
   "targets": [
     {
-      "country": "Tanzanya",
-      "city": "Zanzibar (Stone Town)",
+      "country": "Kenya",
+      "city": "Nairobi",
       "region": "Africa",
-      "eligible": 20,
+      "eligible": 0,
       "new": 0
     },
     {
-      "country": "Arjantin",
-      "city": "Buenos Aires",
+      "country": "Peru",
+      "city": "Cusco",
       "region": "South America",
-      "eligible": 14,
+      "eligible": 0,
       "new": 0
     },
     {
       "country": "Çin",
-      "city": "Pekin",
+      "city": "Hong Kong",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Vietnam",
-      "city": "Hanoi",
+      "country": "Singapur",
+      "city": "Singapur",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -41,28 +41,28 @@
       "country": "Ürdün",
       "city": "Petra (Wadi Musa)",
       "region": "West Asia",
-      "eligible": 20,
+      "eligible": 0,
       "new": 0
     },
     {
       "country": "Yeni Zelanda",
       "city": "Wellington",
       "region": "Oceania",
-      "eligible": 17,
+      "eligible": 0,
       "new": 0
     },
     {
-      "country": "İsveç",
-      "city": "Stockholm",
+      "country": "Norveç",
+      "city": "Bergen",
       "region": "Europe",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "ABD",
-      "city": "New York City",
+      "country": "Kanada",
+      "city": "Toronto",
       "region": "America",
-      "eligible": 20,
+      "eligible": 0,
       "new": 0
     }
   ],
