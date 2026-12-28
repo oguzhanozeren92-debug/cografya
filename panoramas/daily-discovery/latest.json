@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-27",
-  "generatedAt": "2026-12-27T11:40:39.755Z",
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T14:01:36.339Z",
   "targets": [
     {
-      "country": "Senegal",
-      "city": "Dakar",
+      "country": "Güney Afrika",
+      "city": "Cape Town",
       "region": "Africa",
-      "eligible": 4,
-      "new": 0
+      "eligible": 20,
+      "new": 2
     },
     {
-      "country": "Kolombiya",
-      "city": "Cartagena",
+      "country": "Şili",
+      "city": "Santiago",
       "region": "South America",
-      "eligible": 15,
+      "eligible": 20,
       "new": 0
     },
     {
-      "country": "Güney Kore",
-      "city": "Seul",
+      "country": "Japonya",
+      "city": "Kyoto",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Tayland",
-      "city": "Bangkok",
+      "country": "Vietnam",
+      "city": "Hanoi",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Finlandiya",
-      "city": "Helsinki",
+      "country": "İzlanda",
+      "city": "Reykjavik",
       "region": "Europe",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Meksika",
-      "city": "Mexico City",
+      "country": "ABD",
+      "city": "New York City",
       "region": "America",
       "eligible": 20,
       "new": 0
@@ -68,14 +68,73 @@
   ],
   "regionsSearched": 9,
   "rotation": "7 underserved regions + Europe + North America",
-  "newUniqueCandidates": 0,
+  "newUniqueCandidates": 2,
   "new360Candidates": 0,
-  "newGalleryCandidates": 0,
-  "totalSeen": 969,
-  "pendingReview": 969,
+  "newGalleryCandidates": 2,
+  "totalSeen": 971,
+  "pendingReview": 971,
   "uploadedNow": 0,
   "activatedNow": 0,
   "legalNotice": "Geotag + Commons licence checks are preliminary; no image is published until full editorial approval and actual R2 verification.",
   "warnings": [],
-  "newCandidates": []
+  "newCandidates": [
+    {
+      "key": "236cc475dc4d2cdae6fe6bab",
+      "title": "File:Cape Town in July 2018 - 71.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_in_July_2018_-_71.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Cape_Town_in_July_2018_-_71.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Cape_Town_in_July_2018_-_71.jpg/500px-Cape_Town_in_July_2018_-_71.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "Güney Afrika",
+      "citySearchHint": "Cape Town",
+      "continent": "Africa",
+      "priorityRegion": "Africa",
+      "sourceCoordinates": {
+        "lat": -33.92487,
+        "lng": 18.424055
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Jnanaranjan sahu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4608,
+      "height": 3456,
+      "aspect": 1.333,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2026-12-28T14:01:36.339Z"
+    },
+    {
+      "key": "3137521bc8434ddb257a9450",
+      "title": "File:Cape Town in July 2018 - 77.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_in_July_2018_-_77.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Cape_Town_in_July_2018_-_77.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Cape_Town_in_July_2018_-_77.jpg/500px-Cape_Town_in_July_2018_-_77.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "Güney Afrika",
+      "citySearchHint": "Cape Town",
+      "continent": "Africa",
+      "priorityRegion": "Africa",
+      "sourceCoordinates": {
+        "lat": -33.92487,
+        "lng": 18.424055
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Jnanaranjan sahu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4608,
+      "height": 3456,
+      "aspect": 1.333,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2026-12-28T14:01:36.339Z"
+    }
+  ]
 }
