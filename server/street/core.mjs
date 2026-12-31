@@ -1,7 +1,7 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { approvedPanoramas } from './approved.mjs';
 import { approvedPhotoIds } from './photo-ready.mjs';
-import { COUNTRY_HINTS, STREET_PLAYABLE_IDS, STREET_PLAYABLE_SOURCE_IDS, STREET_EASY_IDS } from './country-mode.mjs';
+import { COUNTRY_HINTS, STREET_PLAYABLE_IDS, STREET_PLAYABLE_SOURCE_IDS } from './country-mode.mjs';
 
 const SECRET = process.env.STREET_SESSION_SECRET ?? '';
 export const ROUNDS = 5;
@@ -79,54 +79,30 @@ export function publicRound(row, tour = null) {
     // Neither answer options nor clue data are shipped before a rewarded hint.
   };
 }
-export function chooseRounds(tour = null) {
+// Same tour number + same week = same five places for everybody, so scores stay comparable.
+// The whole pool is walked in order (one country per tour), so every place appears
+// equally often instead of a handful of "easy" scenes returning week after week.
+const seeded = text => {
+  let seed = 2166136261;
+  for (let i = 0; i < text.length; i++) seed = Math.imul(seed ^ text.charCodeAt(i), 16777619);
+  return seed >>> 0;
+};
+export function chooseRounds(tour = null, attempt = 0, now = Date.now()) {
   const ready = new Set(approvedPhotoIds);
-  // Only show curated and successfully synced photos, never random interiors or
-  // nondescript forest paths. Reserve the fifth round for a modest challenge.
-  const pool = approvedPanoramas.filter(x=>x.approved === true &&
-    ready.has(x.id) && (STREET_PLAYABLE_IDS.has(x.id) || STREET_PLAYABLE_SOURCE_IDS.has(x.sourceId)) && COUNTRY_HINTS[x.country]);
-  // Each player gets the SAME five-country weekly challenge from Monday UTC.
-  // Start on 26 Oct 2026, so the current week's existing results stay comparable.
-  const today = new Date();
-  const monday = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(),
-    today.getUTCDate() - ((today.getUTCDay() + 6) % 7)));
-  const weekly = monday.toISOString().slice(0, 10) >= '2026-10-26';
-  let random = Math.random;
-  if (weekly) {
-    const key = 'globriva-street-five:' + monday.toISOString().slice(0, 10);
-    let seed = 2166136261;
-    for (let i = 0; i < key.length; i++) {
-      seed = Math.imul(seed ^ key.charCodeAt(i), 16777619);
-    }
-    random = () => {
-      seed = (seed + 0x6D2B79F5) >>> 0;
-      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+  const pool = approvedPanoramas.filter(x => x.approved === true && ready.has(x.id) &&
+    (STREET_PLAYABLE_IDS.has(x.id) || STREET_PLAYABLE_SOURCE_IDS.has(x.sourceId)) && COUNTRY_HINTS[x.country])
+    .sort((a, b) => seeded('globriva-street-v3:' + a.id) - seeded('globriva-street-v3:' + b.id));
+  if (new Set(pool.map(x => x.country)).size < ROUNDS) return null;
+  const week = Math.floor((now - Date.UTC(2026, 11, 28)) / 604800000); // Mondays, UTC
+  const n = Number.isSafeInteger(attempt) && attempt >= 0 ? attempt % 100000 : 0;
+  // Consecutive tours take consecutive places; the app plays the first three of the five.
+  const start = (((week + n) * 3) % pool.length + pool.length) % pool.length;
+  const chosen = [], used = new Set();
+  for (let i = 0; i < pool.length && chosen.length < ROUNDS; i++) {
+    const row = pool[(start + i) % pool.length];
+    if (used.has(row.country)) continue;
+    chosen.push(row); used.add(row.country);
   }
-  const shuffle = items => {
-    // Canonical sorting keeps each week's result independent of catalog order.
-    const sorted = weekly ? [...items].sort((a, b) => a.id.localeCompare(b.id)) : [...items];
-    for (let i = sorted.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
-    }
-    return sorted;
-  };
-  const easy=shuffle(pool.filter(row=>STREET_EASY_IDS.has(row.id)));
-  const medium=shuffle(pool.filter(row=>!STREET_EASY_IDS.has(row.id)));
-  const chosen=[],used=new Set();
-  function addDistinct(rows,amount){
-    for(const item of rows){
-      if(chosen.length>=amount)break;
-      if(used.has(item.country))continue;
-      chosen.push(item);used.add(item.country);
-    }
-  }
-  addDistinct(easy,4);
-  addDistinct(medium,ROUNDS);
-  if(chosen.length<ROUNDS)addDistinct(easy,ROUNDS);
   return chosen.length === ROUNDS ? chosen.map(row => publicRound(row, tour)) : null;
 }
 export function distanceKm(a, b) {

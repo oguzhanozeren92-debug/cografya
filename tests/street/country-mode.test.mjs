@@ -5,6 +5,7 @@ import {
   COUNTRY_HINTS, STREET_PLAYABLE_IDS, STREET_PLAYABLE_SOURCE_IDS, STREET_HINT_SCORES,
   scoreStreetGuess, clueForCountry, countryChoices,
 } from '../../server/street/country-mode.mjs';
+import { approvedPhotoIds } from '../../server/street/photo-ready.mjs';
 import { isPointInCountry } from '../../server/street/country-map.mjs';
 process.env.STREET_SESSION_SECRET='unit-test-secret-minimum-32-characters-long';
 process.env.STREET_R2_PUBLIC_BASE_URL='https://example.invalid';
@@ -23,7 +24,7 @@ const invoke=async(handler,body,method='POST')=>{
   return {status,body:response};
 };
 test('eligible gallery has licensed photos with four increasingly specific clues',()=>{
-  const rows=approvedPanoramas.filter(row=>STREET_PLAYABLE_IDS.has(row.id));
+  const rows=approvedPanoramas.filter(row=>STREET_PLAYABLE_IDS.has(row.id)||STREET_PLAYABLE_SOURCE_IDS.has(row.sourceId));
   assert.ok(rows.length>=15);
   for(const row of rows){
     assert.equal(row.approved,true);
@@ -117,4 +118,14 @@ test('invalid coordinates, forged tickets and invalid hint counts are rejected',
   assert.equal((await invoke(guessHandler,{ticket:ticket+'bad',guess:{lat:0,lng:0}})).status,400);
   assert.equal((await invoke(hintHandler,{ticket,level:5})).status,400);
   assert.equal(countryChoices('Atlantis').length,0);
+});
+
+test('tours rotate through the whole street pool instead of repeating a few scenes',()=>{
+  const now=Date.UTC(2027,0,6),seen=new Map();
+  const pool=approvedPanoramas.filter(row=>approvedPhotoIds.includes(row.id)&&(STREET_PLAYABLE_IDS.has(row.id)||STREET_PLAYABLE_SOURCE_IDS.has(row.sourceId)));
+  for(let n=0;n<pool.length;n++)
+    for(const round of chooseRounds(null,n,now).slice(0,3))seen.set(round.id,(seen.get(round.id)??0)+1);
+  assert.equal(seen.size,pool.length);
+  assert.ok(Math.max(...seen.values())<=6);
+  assert.deepEqual(chooseRounds(null,4,now).map(r=>r.id),chooseRounds(null,4,now).map(r=>r.id));
 });

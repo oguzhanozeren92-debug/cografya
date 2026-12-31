@@ -78,7 +78,7 @@ const streetFacts=JSON.parse(streetMatch?.[1]??'[]')
     (STREET_PLAYABLE_IDS.has(row.id)||STREET_PLAYABLE_SOURCE_IDS.has(row.sourceId)) &&
     COUNTRY_HINTS[row.country]).map(row=>row.fact);
 const droneFacts=[...read('src/data/dronePanoramas.ts').matchAll(/\bfact:\s*'([^'\n]+)'/g)].map(m=>m[1]);
-if(streetFacts.length<15||droneFacts.length!==5)throw new Error('Unexpected loader-linked geographic facts.');
+if(streetFacts.length<12||droneFacts.length!==5)throw new Error('Unexpected loader-linked geographic facts.');
 for(const fact of [...streetFacts,...droneFacts]){
   for(const language of languages){
     if(!catalog[language][fact])throw new Error(language+': untranslated geographic fact '+fact);

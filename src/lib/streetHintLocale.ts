@@ -185,9 +185,33 @@ const labels:Record<Language,readonly string[]>={
   ]
 };
 const englishKeys=["Angkor Wat","Caucasus Mountains","Eiffel Tower","Berlin Wall","Amazon rainforest","Taj Mahal","Flamenco","The Alps","Maya civilisation","Mount Fuji","Tango","Lake Bled","Mount Ararat","Maple leaf","The Baltic Sea","Tallinn Old Town","Great Barrier Reef","Big Ben"];
+const extra:Record<string,Partial<Record<Language,string>>>={
+  "Geysers and volcanoes": {
+    "tr": "Gayzerler ve yanardağlar",
+    "en": "Geysers and volcanoes",
+    "es": "Géiseres y volcanes",
+    "de": "Geysire und Vulkane",
+    "fr": "Geysers et volcans",
+    "pt": "Gêiseres e vulcões",
+    "ru": "Гейзеры и вулканы",
+    "zh": "间歇泉与火山",
+    "ja": "間欠泉と火山"
+  },
+  "Little Mermaid statue": {
+    "tr": "Küçük Deniz Kızı heykeli",
+    "en": "Little Mermaid statue",
+    "es": "Estatua de La Sirenita",
+    "de": "Kleine Meerjungfrau (Statue)",
+    "fr": "Statue de la Petite Sirène",
+    "pt": "Estátua da Pequena Sereia",
+    "ru": "Статуя Русалочки",
+    "zh": "小美人鱼雕像",
+    "ja": "人魚姫の像"
+  }
+};
 export function streetLandmarkLabel(landmark:string,language:Language):string{
   const index=englishKeys.indexOf(landmark);
-  return index>=0?(labels[language][index]??landmark):landmark;
+  return index>=0?(labels[language][index]??landmark):(extra[landmark]?.[language]??landmark);
 }
 export function streetRegionLabel(region:string,language:Language):string{
   const locale=language==='zh'?'zh-CN':language==='pt'?'pt-BR':language;

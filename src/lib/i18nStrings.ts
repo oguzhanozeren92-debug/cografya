@@ -6,6 +6,9 @@ export const languageNames: Record<Language,string> = {
 };
 export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> = {
   "en": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "A typical street corner in the Montmartre district of Paris.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Stephansplatz and St. Stephen's Cathedral in central Vienna.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Kultorvet square in Copenhagen's old town.",
     "Sonraki konuma geç": "Next location",
     "OYUN MODUNU SEÇ": "CHOOSE A GAME MODE",
     "4 AYRI OYUN": "4 DIFFERENT GAMES",
@@ -480,6 +483,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "The viewing terrace at Gullfoss Waterfall in Iceland."
   },
   "es": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Una esquina típica del barrio de Montmartre, en París.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "La Stephansplatz y la catedral de San Esteban, en el centro de Viena.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "La plaza Kultorvet, en el casco antiguo de Copenhague.",
     "Sonraki konuma geç": "Siguiente lugar",
     "YENİ · 1’E 1 MEYDAN OKUMA": "NUEVO · DUELO 1 CONTRA 1",
     "Arkadaşınla VS At!": "¡Desafía a un amigo!",
@@ -910,6 +916,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terraza mirador de la cascada Gullfoss, en Islandia."
   },
   "de": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Eine typische Straßenecke im Pariser Viertel Montmartre.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Der Stephansplatz mit dem Stephansdom im Zentrum Wiens.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Der Platz Kultorvet in der Kopenhagener Altstadt.",
     "Sonraki konuma geç": "Nächster Ort",
     "YENİ · 1’E 1 MEYDAN OKUMA": "NEU · 1-GEGEN-1",
     "Arkadaşınla VS At!": "Fordere Freunde heraus!",
@@ -1340,6 +1349,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Die Aussichtsterrasse am Gullfoss-Wasserfall in Island."
   },
   "fr": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Un coin de rue typique du quartier de Montmartre, à Paris.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "La Stephansplatz et la cathédrale Saint-Étienne, au centre de Vienne.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "La place Kultorvet, dans la vieille ville de Copenhague.",
     "Sonraki konuma geç": "Lieu suivant",
     "YENİ · 1’E 1 MEYDAN OKUMA": "NOUVEAU · DUEL 1 CONTRE 1",
     "Arkadaşınla VS At!": "Défie un ami !",
@@ -1770,6 +1782,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terrasse d'observation de la cascade de Gullfoss, en Islande."
   },
   "pt": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Uma esquina típica do bairro de Montmartre, em Paris.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "A Stephansplatz e a Catedral de Santo Estêvão, no centro de Viena.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "A praça Kultorvet, no centro histórico de Copenhague.",
     "Sonraki konuma geç": "Próximo lugar",
     "YENİ · 1’E 1 MEYDAN OKUMA": "NOVO · DUELO 1 CONTRA 1",
     "Arkadaşınla VS At!": "Desafie um amigo!",
@@ -2200,6 +2215,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "O terraço panorâmico da cachoeira Gullfoss, na Islândia."
   },
   "ru": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Типичный уголок района Монмартр в Париже.",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Площадь Штефансплац и собор Святого Стефана в центре Вены.",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Площадь Культорвет в старом городе Копенгагена.",
     "Sonraki konuma geç": "Следующее место",
     "YENİ · 1’E 1 MEYDAN OKUMA": "НОВОЕ · ДУЭЛЬ 1 НА 1",
     "Arkadaşınla VS At!": "Вызови друга!",
@@ -2630,6 +2648,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Смотровая площадка у водопада Гюдльфосс в Исландии."
   },
   "zh": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "巴黎蒙马特区一个典型的街角。",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "维也纳市中心的斯蒂芬广场和圣斯蒂芬大教堂。",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "哥本哈根老城区的库尔托维特广场。",
     "Sonraki konuma geç": "下一个地点",
     "YENİ · 1’E 1 MEYDAN OKUMA": "新玩法 · 一对一挑战",
     "Arkadaşınla VS At!": "挑战好友！",
@@ -3060,6 +3081,9 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "冰岛古佛斯瀑布的观景台。"
   },
   "ja": {
+    "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "パリ、モンマルトル地区の典型的な街角。",
+    "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "ウィーン中心部のシュテファン広場とシュテファン大聖堂。",
+    "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "コペンハーゲン旧市街のクルトーヴェット広場。",
     "Sonraki konuma geç": "次の場所",
     "YENİ · 1’E 1 MEYDAN OKUMA": "新登場 · 1対1チャレンジ",
     "Arkadaşınla VS At!": "友達に挑戦！",

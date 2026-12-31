@@ -27,24 +27,19 @@ export const COUNTRY_HINTS = Object.freeze({
 // Actual verified outdoor images with distinctive architecture or landmarks.
 // Interior rooms, generic wooded paths and poorly identifiable vistas are
 // deliberately excluded until they can be reviewed and given stronger clues.
+// 2026-12-31 owner review: removed scenes whose country could not be recognised
+// (bare amphitheatre, near-black night view, church interior, selfie in a metro...).
 export const STREET_PLAYABLE_IDS = new Set([
+  'p6aa1f13594e209052646e192', // Mexico City, Bellas Artes palace
   'p17db95cc7164cdf7c1d7381b', // Iguazú Falls
   'p1ee3ef069b79c4975487e4a2', // Toledo
   'p2ac0b697dadd01b15d9bc49b', // Zócalo, Mexico City
-  'p170b676a9de5baf00d21d20f', // Berlin Mauerpark
   'pe8f29d659ed58c581a19ed8e', // Castle near Vienna
   'p399560d02487c101e36f39aa', // Tbilisi parliament
   'pb3490dc48a61d6d63ee70f50', // Phnom Penh Central Market
   'pf760c7acdb84d7f1c6785433', // Azteca stadium
-  'p9e6947f46abdfa9f6a1c3a4f', // Guadalajara historic centre
   'pa7f461cb8a5487e7831f5a46', // Berlin Museum Island
-  'p19737b3c805ad373c5e91276', // Soissons cathedral
   'p7c54f9fc2f204373984e4277', // Armenia city balloon panorama
-  'pb7be9959b560b4fc45009da6', // Vienna metro with distinctive signage
-  'pddeca3721b66132159fb57d2', // Mexican canyon
-  'pda3c93f8ee9a53c660c1ff3e', // Brazilian museum
-  'p6c1ab10e776c0dbc76f8e9b7', // Slovenia town square
-  'p187ca3ed52b211676a4a8492', // Cambodia city neighbourhood
   'p05e431142d98c30cfa048108', // Phnom Penh river confluence
 ]);
 // New outdoor photos are allowed only after their independent JPG files
@@ -57,13 +52,15 @@ export const STREET_PLAYABLE_SOURCE_IDS = new Set([
   'dk-copenhagen-tower-002',
   'ca-niagara-falls-002',
   'is-gullfoss-waterfall-002',
+  'fr-paris-butte-003',
+  'at-vienna-stephansplatz-003',
+  'dk-copenhagen-kultorvet-003',
 ]);
 // Easier photos are selected before the harder, smaller-city scenes.
 export const STREET_EASY_IDS = new Set([
   'p17db95cc7164cdf7c1d7381b',
   'p1ee3ef069b79c4975487e4a2',
   'p2ac0b697dadd01b15d9bc49b',
-  'p170b676a9de5baf00d21d20f',
   'pe8f29d659ed58c581a19ed8e',
   'p399560d02487c101e36f39aa',
   'pb3490dc48a61d6d63ee70f50',

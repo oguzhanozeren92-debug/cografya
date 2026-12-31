@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { StreetPanorama, type StreetRound } from '@/components/StreetPanorama';
-import { StreetPhoto, warmStreetPhoto } from '@/components/StreetPhoto';
+import { StreetPhoto, streetPhotoUrl, warmStreetPhoto } from '@/components/StreetPhoto';
 import { StreetWorldMap, guessedCorrectCountry } from '@/components/StreetWorldMap';
 import { dronePanoramas, type DronePanorama } from '@/data/dronePanoramas';
 import { droneHintChoices, droneHintCopy, droneHintText } from '@/lib/droneHints';
@@ -75,6 +75,9 @@ export function StreetDetectiveScreen({
   const openedAt=useRef(0);
   const completionNotified=useRef(false);
   const tourToken=useRef('');
+  // City albums are ordinary travel photos; only the pilot panoramas are really aerial.
+  const cityAlbum=current?.source==='drone'&&current.media.mode==='gallery';
+  const aerialLabel=cityAlbum?(language==='tr'?'Şehir fotoğrafları':'City photos'):(language==='tr'?'Havadan görünüm':'Aerial view');
   const score=completed.reduce((total,row)=>total+row.points,0);
   const native=Capacitor.isNativePlatform();
 
@@ -88,9 +91,13 @@ export function StreetDetectiveScreen({
     setReady(false);setShowRank(false);setSaveNote('');setPhase('view');
     setSaveState('idle');setLastFinalScore(0);setSaveError('');setStageAward(null);
     try{
-
+      let attempt=0;
+      try {
+        const stored=Number(localStorage.getItem('globriva-street-tour-rotation-v1')||'0');
+        if(Number.isSafeInteger(stored)&&stored>=0)attempt=stored%1000000;
+      } catch { /* storage is optional */ }
       const [streetResponse,aerialResponse]=await Promise.all([
-        fetch(atlasApi('/api/street/session'),{cache:'no-store'}),
+        fetch(atlasApi('/api/street/session?n='+attempt),{cache:'no-store'}),
         fetch(atlasApi('/api/drone/session?v=2'),{cache:'no-store'}),
       ]);
       const street=await streetResponse.json() as {rounds?:StreetRound[];tourToken?:string;error?:string};
@@ -112,17 +119,12 @@ export function StreetDetectiveScreen({
       const monday=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),
         now.getUTCDate()-((now.getUTCDay()+6)%7));
       const week=Math.floor(monday/604800000);
-      let attempt=0;
-      try {
-        const stored=Number(localStorage.getItem('globriva-street-tour-rotation-v1')||'0');
-        if(Number.isSafeInteger(stored)&&stored>=0)attempt=stored%1000000;
-      } catch { /* storage is optional */ }
       const rotation=week+attempt;
       const ground=[0,1].map(n=>({
-        ...street.rounds![(rotation+n)%street.rounds!.length],source:'street' as const,
+        ...street.rounds![n],source:'street' as const,
       }));
       const sky=[0,1].map(n=>{
-        const row=vetted[(rotation+n)%vetted.length];
+        const row=vetted[(rotation*2+n)%vetted.length];
         return {id:'aerial:'+row.id,ticket:'',source:'drone' as const,aerial:row,
           media:mediaById.get(row.id)!,credit:{artist:row.artist,license:row.license,source:row.source}};
       });
@@ -140,7 +142,7 @@ export function StreetDetectiveScreen({
         }catch{/* falls back to on-device scoring; the tour is then not ranked */}
       }
       const thirdStreet:MixedRound={
-        ...street.rounds![(rotation+2)%street.rounds!.length],source:'street',
+        ...street.rounds![2],source:'street',
       };
       const mixed:MixedRound[]=[ground[0],sky[0],thirdStreet,ground[1],sky[1]];
       warmStreetPhoto(mixed[0]);
@@ -192,7 +194,7 @@ export function StreetDetectiveScreen({
         if(!response.ok||typeof result.correct!=='boolean'||!Number.isInteger(result.points))
           throw new Error(result.error||'Konum tahmini hesaplanamadı.');
         data={...result,country:aerial.country,city:aerial.city,
-          title:language==='tr'?'Havadan görünüm':'Aerial view',fact:aerial.fact,credit:current.credit};
+          title:aerialLabel,fact:aerial.fact,credit:current.credit};
       }else if(current.source==='drone'&&current.aerial){
         const aerial=current.aerial;
         const actual={lat:aerial.lat,lng:aerial.lng};
@@ -203,7 +205,7 @@ export function StreetDetectiveScreen({
         data={actual,km,correct,points,distancePoints,countryBonus:0,
           hintPenalty:Math.max(0,distancePoints-points),maxPoints:MAX_ROUND_POINTS[hintCount],
           country:aerial.country,city:aerial.city,
-          title:language==='tr'?'Havadan görünüm':'Aerial view',fact:aerial.fact,
+          title:aerialLabel,fact:aerial.fact,
           credit:current.credit};
       }else{
         const response=await fetch(atlasApi('/api/street/guess'),{
@@ -477,17 +479,25 @@ export function StreetDetectiveScreen({
           <div className="space-y-3">
             <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
               <span className="flex items-center gap-2 text-sm font-black">
-                <Globe2 className="h-4 w-4 text-emerald-200"/> {t('Tur')} {idx+1}/{STREET_ROUNDS} <span className="rounded-full bg-cyan-300/10 px-2 py-0.5 text-[10px] text-cyan-100">{current.source==='heritage'?'🏛️':current.source==='drone'?'🚁':'📷'} {current.source==='heritage'?(language==='tr'?'360° Tarihi Mekân':'360° Historic Site'):current.source==='drone'?(language==='tr'?'Havadan':'Aerial'):(language==='tr'?'Sokak':'Street')}</span>
+                <Globe2 className="h-4 w-4 text-emerald-200"/> {t('Tur')} {idx+1}/{STREET_ROUNDS} <span className="rounded-full bg-cyan-300/10 px-2 py-0.5 text-[10px] text-cyan-100">{current.source==='heritage'?'🏛️':current.source==='drone'&&!cityAlbum?'🚁':cityAlbum?'🏙️':'📷'} {current.source==='heritage'?(language==='tr'?'360° Tarihi Mekân':'360° Historic Site'):cityAlbum?(language==='tr'?'Şehir':'City'):current.source==='drone'?(language==='tr'?'Havadan':'Aerial'):(language==='tr'?'Sokak':'Street')}</span>
               </span>
               <span className="text-sm font-black tabular-nums text-[#ffda96]">
                 {score.toLocaleString(language)} {t('puan')}
               </span>
             </div>
+            <div className="flex gap-1.5" aria-hidden="true">
+              {rounds.map((row,i)=>{
+                const done=completed[i];
+                return <span key={row.id+i} className={'h-1.5 flex-1 rounded-full '+(done
+                  ?(done.correct?'bg-emerald-300':'bg-orange-300')
+                  :i===idx?'street-step-now bg-[#ffda96]':'bg-white/15')}/>;
+              })}
+            </div>
 
             {phase==='view'&&(
               <>
                 <div className="street-card overflow-hidden p-2">
-                  <div className={current.source==='heritage'?'h-[min(52dvh,450px)] min-h-[275px]':'h-[min(38dvh,305px)] min-h-[205px]'}>
+                  <div className={current.source==='heritage'?'h-[min(52dvh,450px)] min-h-[275px]':'h-[min(45dvh,460px)] min-h-[250px]'}>
                     {current.source==='heritage'?<StreetPanorama key={current.id} round={current} onSkip={skipBroken}
                       skipLabel={language==='tr'?'Başka 360° mekân dene (puan kaybı yok)':'Try another 360° place (no score penalty)'}
                       onReady={()=>{setReady(true);setError('')}}
@@ -503,7 +513,7 @@ export function StreetDetectiveScreen({
                       }}/>}
                   </div>
                   <p className="px-2 py-2 text-[11px] text-blue-100/75">
-                    {current.source==='heritage'?(language==='tr'?'360° görüntüyü parmağınla döndür, hangi ülkede olduğunu bul.':'Rotate the 360° view and find the country.'):current.source==='drone'?(language==='tr'?'Hava görüntüsündeki araziyi ve yapıları incele.':'Explore the landscape and buildings from above.'):t('Fotoğrafı dört yönden incele; tam konuma yaklaşmaya çalış.')}
+                    {current.source==='heritage'?(language==='tr'?'360° görüntüyü parmağınla döndür, hangi ülkede olduğunu bul.':'Rotate the 360° view and find the country.'):cityAlbum?(language==='tr'?'Fotoğrafları kaydır; yapılardan ve simgelerden şehri bul.':'Swipe the photos and find the city from its landmarks.'):current.source==='drone'?(language==='tr'?'Hava görüntüsündeki araziyi ve yapıları incele.':'Explore the landscape and buildings from above.'):t('Fotoğrafı dört yönden incele; tam konuma yaklaşmaya çalış.')}
                   </p>
                 </div>
                 {hintsPanel()}
@@ -541,9 +551,17 @@ export function StreetDetectiveScreen({
 
             {phase==='result'&&reveal&&(
               <section className="street-card space-y-3 p-5 text-center" aria-live="polite">
-                {reveal.correct
-                  ?<CheckCircle2 className="mx-auto h-12 w-12 text-emerald-300"/>
-                  :<XCircle className="mx-auto h-12 w-12 text-orange-300"/>}
+                <div className="relative -mx-5 -mt-5 h-44 overflow-hidden rounded-t-[23px] bg-[#112b45]">
+                  <img src={streetPhotoUrl(current.media,'f')} alt="" decoding="async" className="h-full w-full object-cover"/>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#13294a] via-[#13294a]/45 to-transparent"/>
+                  <div className="absolute inset-x-4 bottom-3 text-left">
+                    <p className="text-[26px] font-black leading-tight text-white">{localizedCountryName(reveal.country,language)}</p>
+                    <p className="text-sm font-bold text-blue-50">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
+                  </div>
+                  <span className={'street-stamp absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full '+(reveal.correct?'bg-emerald-300 text-[#10301f]':'bg-orange-300 text-[#3b1d08]')}>
+                    {reveal.correct?<CheckCircle2 className="h-7 w-7"/>:<XCircle className="h-7 w-7"/>}
+                  </span>
+                </div>
                 <h2 className="text-xl font-black">
                   {reveal.correct?t('Ülkeyi doğru buldun!'):t('Ülke tahminin farklı çıktı.')}
                 </h2>
@@ -556,11 +574,6 @@ export function StreetDetectiveScreen({
                   <p className="flex justify-between gap-2"><span>{reveal.km===null?(language==='tr'?'Doğru ülke puanı':'Country points'):t('Doğru ülke bonusu')}</span><strong className="text-emerald-200">+{reveal.countryBonus.toLocaleString(language)}</strong></p>
                   {reveal.km!==null&&<p className="flex justify-between gap-2"><span>{t('İpucu puan kesintisi')}</span><strong className="text-orange-200">−{reveal.hintPenalty.toLocaleString(language)}</strong></p>}
                 </div>
-                <p className="text-sm text-blue-100/80">{t('Doğru ülke:')}</p>
-                <p className="text-2xl font-black text-emerald-200">
-                  {localizedCountryName(reveal.country,language)}
-                </p>
-                <p className="text-xs text-blue-100/75">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
                 <StreetWorldMap guess={guess} actual={reveal.actual} onGuess={()=>{}} locked/>
                 <button type="button" onClick={()=>{setFactOpen(true);}} aria-haspopup="dialog" className="mx-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-cyan-200/50 bg-white/10 px-4 text-sm font-black text-cyan-100"><span className="text-lg" aria-hidden="true">ⓘ</span>{t('Ülke ve konum hakkında bilgi')}</button>
                 <p className="text-[11px] leading-5 text-blue-100/65">
@@ -589,7 +602,7 @@ export function StreetDetectiveScreen({
           </div>
         )}
         <p className="mt-5 text-center text-[11px] text-blue-200/65">
-          {language==='tr'?'Sokak ve drone görüntüleri · 5 karma konum sorusu':'Street and aerial photos · 5 mixed location questions'}
+          {language==='tr'?'Sokak ve şehir fotoğrafları · 5 karma konum sorusu':'Street and city photos · 5 mixed location questions'}
           {phase==='finish'?' · '+t('Cihaz rekorun:')+' '+getLocalStreetBest().toLocaleString(language):''}
         </p>
       </main>
