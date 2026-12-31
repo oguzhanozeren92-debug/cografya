@@ -10,7 +10,7 @@ import { useLanguage } from '@/lib/i18n';
  */
 const FACES=['f','r','b','l'] as const;
 const LABELS=['Ön','Sağ','Arka','Sol'];
-function photoUrl(media:PanoramaMedia, face:string, index=0):string {
+export function streetPhotoUrl(media:PanoramaMedia, face:string, index=0):string {
   if(media.mode==='gallery')return media.images[index]?.url || '';
   if(media.mode==='equirectangular')return media.image;
   if(media.staticBase)return media.staticBase.replace(/\/+$/,'')+'/'+face+'.jpg';
@@ -21,7 +21,7 @@ function photoUrl(media:PanoramaMedia, face:string, index=0):string {
 }
 export function warmStreetPhoto(round?:StreetRound):void {
   if(!round||typeof window==='undefined')return;
-  const url=photoUrl(round.media,'f');
+  const url=streetPhotoUrl(round.media,'f');
   if(!/^https:\/\//.test(url)&&!url.startsWith('/'))return;
   const preview=new Image();
   preview.decoding='async';
@@ -99,18 +99,37 @@ export function StreetPhoto({
     setZoom(1);
     setState('loading');
   };
+  const openFace=(next:number)=>{
+    if(state!=='ready'||next===face)return;
+    setFace(next);setZoom(1);setState('loading');
+  };
+  // Swipe between angles; ignored while zoomed so panning never changes the photo.
+  const swipe=useRef<{x:number;y:number}|null>(null);
+  const endSwipe=(x:number,y:number)=>{
+    const from=swipe.current;swipe.current=null;
+    if(!from||zoom>1||totalPhotos<2)return;
+    const dx=x-from.x,dy=y-from.y;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)changeFace(dx<0?1:-1);
+  };
   const media=round.media;
   const src=useRemoteFallback&&media.mode==='multires'
-    ?photoUrl({...media,staticBase:undefined},FACES[face] || 'f',face)
-    :photoUrl(media,FACES[face] || 'f',face);
+    ?streetPhotoUrl({...media,staticBase:undefined},FACES[face] || 'f',face)
+    :streetPhotoUrl(media,FACES[face] || 'f',face);
   return (
-    <div className={fullscreen
+    <div onPointerDown={e=>{if(e.isPrimary)swipe.current={x:e.clientX,y:e.clientY};}}
+      onPointerUp={e=>{if(e.isPrimary)endSwipe(e.clientX,e.clientY);}}
+      onPointerCancel={()=>{swipe.current=null;}} style={{touchAction:'pan-y'}}
+      className={fullscreen
       ? 'fixed inset-0 z-[120] h-[100dvh] w-screen overflow-hidden bg-[#071426]'
       : 'relative h-full w-full overflow-hidden rounded-[20px] bg-[#112b45]'}>
+      {gallery&&!fullscreen&&state!=='error'&&(
+        <div aria-hidden="true" className="absolute inset-0 scale-110 bg-cover bg-center opacity-60 blur-xl"
+          style={{backgroundImage:'url("'+src+'")'}}/>
+      )}
       {state!=='error'&&(
         <img key={round.id+'-'+face+'-'+retry+'-'+(useRemoteFallback?'remote':'local')} src={src} alt={t("Konumdan bir fotoğraf; çevreyi inceleyip haritada tahmin et.")}
           decoding="async" loading="eager" fetchPriority="high" draggable={false}
-          className={fullscreen?'h-full w-full object-contain select-none transition-transform duration-150':'h-full w-full object-cover select-none'}
+          className={fullscreen?'h-full w-full object-contain select-none transition-transform duration-150':'street-photo-in relative h-full w-full select-none '+(gallery?'object-contain':'object-cover')}
           style={fullscreen?{transform:'scale('+zoom+')'}:undefined}
           onLoad={handleLoad} onError={handleError}/>
       )}
@@ -142,9 +161,18 @@ export function StreetPhoto({
             className="absolute z-20 right-2 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#0b2341]/75 p-2.5 text-white">
             <ChevronRight className="h-5 w-5"/>
           </button>
-          <span className="pointer-events-none absolute bottom-2 right-3 rounded-full bg-[#0b2341]/75 px-2.5 py-1 text-[10px] font-bold text-white">
-            {gallery ? `${t('Fotoğraf')} ${face+1}/${totalPhotos}` : `${t(LABELS[face])} ${t('görünüş')}`}
-          </span>
+{fullscreen
+            ? null
+            : <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-center gap-2 bg-gradient-to-t from-[#071426]/85 to-transparent px-3 pb-2.5 pt-9">
+              {Array.from({length:totalPhotos},(_,i)=>(
+                <button key={i} type="button" onClick={()=>openFace(i)} aria-pressed={i===face}
+                  aria-label={gallery?`${t('Fotoğraf')} ${i+1}/${totalPhotos}`:`${t(LABELS[i])} ${t('görünüş')}`}
+                  className={'h-11 w-11 overflow-hidden rounded-xl border-2 bg-[#112b45] '+(i===face?'border-[#ffbd89]':'border-white/35 opacity-75')}>
+                  <img src={streetPhotoUrl(useRemoteFallback&&media.mode==='multires'?{...media,staticBase:undefined}:media,FACES[i]||'f',i)}
+                    alt="" loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover"/>
+                </button>
+              ))}
+            </div>}
         </>
       )}
       {state==='error'&&(

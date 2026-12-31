@@ -59,6 +59,9 @@ def main():
             verified.append(panorama_id)
             print(f'PHOTO {number}/{len(approved)} OK {panorama_id}: {sum(len(v) for v in results.values())//1024} KiB',flush=True)
         except Exception as exc:
+            # Photos imported straight into the repo have no R2 tiles; keep them playable.
+            if all((DEST/panorama_id/(face+'.jpg')).is_file() for face in FACES):
+                verified.append(panorama_id);continue
             errors.append(panorama_id+': '+str(exc)[:160])
             print('PHOTO NOT READY:',errors[-1],flush=True)
     if len(verified)<5:

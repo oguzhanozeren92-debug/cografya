@@ -1438,3 +1438,12 @@
     font-size: 16px !important;
   }
 }
+
+/* Sokak Dedektifi: fotoğraf geçişi, tur adımı ve sonuç damgası */
+@keyframes streetPhotoIn{from{opacity:.25;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes streetStep{50%{opacity:.45}}
+@keyframes streetStamp{0%{opacity:0;transform:scale(1.9) rotate(-18deg)}70%{opacity:1;transform:scale(.92) rotate(4deg)}100%{transform:none}}
+.street-photo-in{animation:streetPhotoIn .35s ease-out}
+.street-step-now{animation:streetStep 1.8s ease-in-out infinite}
+.street-stamp{animation:streetStamp .5s ease-out both;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){.street-photo-in,.street-step-now,.street-stamp{animation:none}}

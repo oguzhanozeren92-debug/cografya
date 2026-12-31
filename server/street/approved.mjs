@@ -959,5 +959,101 @@ export const approvedPanoramas = [
     "artist": "ProtoplasmaKid",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Panorama_esférico_del_Estadio_Azteca.jpg"
+  },
+  {
+    "id": "p67e1094824ed75772704b473",
+    "sourceId": "fr-paris-butte-003",
+    "approved": true,
+    "mode": "multires",
+    "path": "panoramas/p67e1094824ed75772704b473",
+    "multires": {
+      "path": "/%l/%s%y_%x",
+      "fallbackPath": "/fallback/%s",
+      "extension": "jpg",
+      "tileResolution": 512,
+      "maxLevel": 3,
+      "cubeResolution": 1800
+    },
+    "country": "Fransa",
+    "city": "Paris",
+    "title": "Montmartre",
+    "fact": "Paris'in Montmartre semtinde tipik bir sokak köşesi.",
+    "lat": 48.885561,
+    "lng": 2.3385,
+    "artist": "Alexandre Duret-Lutz from Paris, France",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Au_March%C3%A9_de_la_Butte,_Paris_April_2007.jpg"
+  },
+  {
+    "id": "p71a35536de1b83226d353cbf",
+    "sourceId": "at-vienna-stephansplatz-003",
+    "approved": true,
+    "mode": "multires",
+    "path": "panoramas/p71a35536de1b83226d353cbf",
+    "multires": {
+      "path": "/%l/%s%y_%x",
+      "fallbackPath": "/fallback/%s",
+      "extension": "jpg",
+      "tileResolution": 512,
+      "maxLevel": 3,
+      "cubeResolution": 1800
+    },
+    "country": "Avusturya",
+    "city": "Viyana",
+    "title": "Stephansplatz",
+    "fact": "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.",
+    "lat": 48.20898,
+    "lng": 16.373023,
+    "artist": "DrTrumpet",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-Mai-20_15h52min_Wien_Stephansplatz_Ecke_Schulerstra%C3%9Fe_Rotenturmgasse_Fiaker.jpg"
+  },
+  {
+    "id": "p9fb38c1e89f8c0abbaab9f3a",
+    "sourceId": "dk-copenhagen-kultorvet-003",
+    "approved": true,
+    "mode": "multires",
+    "path": "panoramas/p9fb38c1e89f8c0abbaab9f3a",
+    "multires": {
+      "path": "/%l/%s%y_%x",
+      "fallbackPath": "/fallback/%s",
+      "extension": "jpg",
+      "tileResolution": 512,
+      "maxLevel": 3,
+      "cubeResolution": 1800
+    },
+    "country": "Danimarka",
+    "city": "Kopenhag",
+    "title": "Kultorvet",
+    "fact": "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.",
+    "lat": 55.6825471,
+    "lng": 12.57418,
+    "artist": "Stig Nygaard",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_summerday_photosphere_from_Kultorvet,_Copenhagen_2013._-_panoramio.jpg"
+  },
+  {
+    "id": "p5d4aee610e53ff022c62c790",
+    "sourceId": "pe-cusco-plaza-003",
+    "approved": true,
+    "mode": "multires",
+    "path": "panoramas/p5d4aee610e53ff022c62c790",
+    "multires": {
+      "path": "/%l/%s%y_%x",
+      "fallbackPath": "/fallback/%s",
+      "extension": "jpg",
+      "tileResolution": 512,
+      "maxLevel": 3,
+      "cubeResolution": 1800
+    },
+    "country": "Peru",
+    "city": "Cusco",
+    "title": "Plaza de Armas",
+    "fact": "İnka İmparatorluğu'nun eski başkenti Cusco'nun ana meydanı.",
+    "lat": -13.51625,
+    "lng": -71.978198,
+    "artist": "Johnattan Rupire",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_360_plaza_del_Cusco,_Iglesia.jpg"
   }
 ];
