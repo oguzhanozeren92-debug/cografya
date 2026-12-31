@@ -497,7 +497,7 @@ export function StreetDetectiveScreen({
             {phase==='view'&&(
               <>
                 <div className="street-card overflow-hidden p-2">
-                  <div className={current.source==='heritage'?'h-[min(52dvh,450px)] min-h-[275px]':'h-[min(50dvh,460px)] min-h-[250px]'}>
+                  <div className={current.source==='heritage'?'h-[min(52dvh,450px)] min-h-[275px]':'h-[min(45dvh,460px)] min-h-[250px]'}>
                     {current.source==='heritage'?<StreetPanorama key={current.id} round={current} onSkip={skipBroken}
                       skipLabel={language==='tr'?'Başka 360° mekân dene (puan kaybı yok)':'Try another 360° place (no score penalty)'}
                       onReady={()=>{setReady(true);setError('')}}

@@ -22,7 +22,6 @@ export const COUNTRY_HINTS = Object.freeze({
   'Birleşik Krallık':{region:'154',landmark:'Big Ben'},
   'Finlandiya':{region:'154',landmark:'Northern lights'},
   'İzlanda':{region:'154',landmark:'Geysers and volcanoes'},
-  'Peru':{region:'005',landmark:'Machu Picchu'},
   'Danimarka':{region:'154',landmark:'Little Mermaid statue'},
 });
 // Actual verified outdoor images with distinctive architecture or landmarks.
@@ -56,7 +55,6 @@ export const STREET_PLAYABLE_SOURCE_IDS = new Set([
   'fr-paris-butte-003',
   'at-vienna-stephansplatz-003',
   'dk-copenhagen-kultorvet-003',
-  'pe-cusco-plaza-003',
 ]);
 // Easier photos are selected before the harder, smaller-city scenes.
 export const STREET_EASY_IDS = new Set([

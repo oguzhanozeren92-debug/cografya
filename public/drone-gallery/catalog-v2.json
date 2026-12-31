@@ -851,7 +851,7 @@
         "Slovakya",
         "Macaristan"
       ],
-      "approved": false,
+      "approved": true,
       "images": [
         {
           "format": "webp",
@@ -877,7 +877,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:Prague_-_Prague_Castle.jpg",
           "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
-      ]
+      ],
+      "approvalBasis": "owner_requested_2026-12-31_visual_file_and_licence_check"
     },
     {
       "id": "album-018",
@@ -902,7 +903,7 @@
         "Hırvatistan",
         "Yunanistan"
       ],
-      "approved": false,
+      "approved": true,
       "images": [
         {
           "format": "webp",
@@ -928,7 +929,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:Gondola_venice.JPG",
           "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
-      ]
+      ],
+      "approvalBasis": "owner_requested_2026-12-31_visual_file_and_licence_check"
     },
     {
       "id": "album-019",
@@ -953,7 +955,7 @@
         "Çekya",
         "Macaristan"
       ],
-      "approved": false,
+      "approved": true,
       "images": [
         {
           "format": "webp",
@@ -979,7 +981,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:Hofburg_Vienne.jpg",
           "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
-      ]
+      ],
+      "approvalBasis": "owner_requested_2026-12-31_visual_file_and_licence_check"
     },
     {
       "id": "album-020",
@@ -1004,7 +1007,7 @@
         "İtalya",
         "Fransa"
       ],
-      "approved": false,
+      "approved": true,
       "images": [
         {
           "format": "webp",
@@ -1030,7 +1033,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:Santa_Justa_Lift%2C_Lisbon.jpg",
           "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
-      ]
+      ],
+      "approvalBasis": "owner_requested_2026-12-31_visual_file_and_licence_check"
     },
     {
       "id": "album-023",

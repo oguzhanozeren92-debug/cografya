@@ -1031,29 +1031,5 @@ export const approvedPanoramas = [
     "artist": "Stig Nygaard",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_summerday_photosphere_from_Kultorvet,_Copenhagen_2013._-_panoramio.jpg"
-  },
-  {
-    "id": "p5d4aee610e53ff022c62c790",
-    "sourceId": "pe-cusco-plaza-003",
-    "approved": true,
-    "mode": "multires",
-    "path": "panoramas/p5d4aee610e53ff022c62c790",
-    "multires": {
-      "path": "/%l/%s%y_%x",
-      "fallbackPath": "/fallback/%s",
-      "extension": "jpg",
-      "tileResolution": 512,
-      "maxLevel": 3,
-      "cubeResolution": 1800
-    },
-    "country": "Peru",
-    "city": "Cusco",
-    "title": "Plaza de Armas",
-    "fact": "İnka İmparatorluğu'nun eski başkenti Cusco'nun ana meydanı.",
-    "lat": -13.51625,
-    "lng": -71.978198,
-    "artist": "Johnattan Rupire",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Vista_360_plaza_del_Cusco,_Iglesia.jpg"
   }
 ];
