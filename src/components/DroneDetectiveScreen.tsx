@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Compass, Lightbulb, MapPin, PlayCi
 import { type StreetRound, type PanoramaMedia } from '@/components/StreetPanorama';
 import { StreetPhoto, warmStreetPhoto } from '@/components/StreetPhoto';
 import { StreetWorldMap, guessedCorrectCountry } from '@/components/StreetWorldMap';
+import { streetRegionLabel } from '@/lib/streetHintLocale';
 import { dronePanoramas, type DronePanorama } from '@/data/dronePanoramas';
 import { Capacitor } from '@capacitor/core';
 import { watchRewardedAdForHint } from '@/lib/rewardedAds';
@@ -282,7 +283,7 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
               ) : level===2 && current.hint
                 ? (current.hint[language] || current.hint.en || current.hint.tr || '')
                 : level===1 && current.regionCode
-                  ? new Intl.DisplayNames([language==='zh'?'zh-CN':language==='pt'?'pt-BR':language,'en'],{type:'region'}).of(current.regionCode)
+                  ? streetRegionLabel(current.regionCode,language)
                   : droneHintText(current.id,level,language)}
             </li>;
           })}

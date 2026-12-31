@@ -263,8 +263,7 @@ export function StreetDetectiveScreen({
           // verified editorial metadata when the aerial library grows.
           let value=droneHintText(aerial.id,level,language);
           if(!value&&level===1&&aerial.regionCode){
-            try{value=new Intl.DisplayNames([language],{type:'region'}).of(aerial.regionCode)??'';}
-            catch{value='';}
+            value=streetRegionLabel(aerial.regionCode,language);
           }
           if(!value&&level===2)value=aerial.hint?.[language]||aerial.hint?.en||
             aerial.photoFocus?.[language]||aerial.photoFocus?.en||'';
