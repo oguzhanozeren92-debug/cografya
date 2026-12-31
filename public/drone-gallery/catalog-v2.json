@@ -504,11 +504,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Christ-Redeemer-Rio-de-Janeiro.jpg"
         },
         {
-          "format": "jpg",
-          "artist": "Luca Gebara",
-          "license": "CC BY-SA 3.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Copacabana_beach.jpg"
+          "format": "webp",
+          "artist": "Jay.Jarosz",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Corcovado_sunset_silhouette.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "jpg",
@@ -857,21 +858,24 @@
           "artist": "Jiří Tondl",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:PRAGUE.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:PRAGUE.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Carlos Delgado",
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:OldTownSquarePraha.JPG"
+          "source": "https://commons.wikimedia.org/wiki/File:OldTownSquarePraha.JPG",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "P. Hughes",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Prague_-_Prague_Castle.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Prague_-_Prague_Castle.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
       ]
     },
@@ -905,21 +909,24 @@
           "artist": "aconcagua",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Grand_Canal_from_Rialto_Bridge.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Grand_Canal_from_Rialto_Bridge.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Yair Haklai",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Facade_of_St._Mark's_Basilica-Venice.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Facade_of_St._Mark's_Basilica-Venice.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Pixar",
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Gondola_venice.JPG"
+          "source": "https://commons.wikimedia.org/wiki/File:Gondola_venice.JPG",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
       ]
     },
@@ -953,21 +960,24 @@
           "artist": "Vitold Muratov",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6nbrunn_Palace._in_Vienna.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6nbrunn_Palace._in_Vienna.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "SchiDD",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Wien-Stephansdom.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Wien-Stephansdom.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Inkey",
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Hofburg_Vienne.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Hofburg_Vienne.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
       ]
     },
@@ -1001,21 +1011,24 @@
           "artist": "Lisbon Photoshoots",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Tower_in_Lisbon.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_Tower_in_Lisbon.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Yelkrokoyade",
           "license": "CC BY-SA 3.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Com%C3%A9rcio_Lisboa.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Com%C3%A9rcio_Lisboa.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         },
         {
           "format": "webp",
           "artist": "Votpuske",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Santa_Justa_Lift%2C_Lisbon.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Santa_Justa_Lift%2C_Lisbon.jpg",
+          "derivativeNote": "Original Commons photo resized and converted to WebP for the game."
         }
       ]
     },
