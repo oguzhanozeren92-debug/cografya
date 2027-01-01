@@ -1,31 +1,31 @@
 {
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-31T12:56:58.523Z",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T13:29:53.802Z",
   "targets": [
     {
-      "country": "Kenya",
-      "city": "Nairobi",
+      "country": "Senegal",
+      "city": "Dakar",
       "region": "Africa",
+      "eligible": 4,
+      "new": 0
+    },
+    {
+      "country": "Kolombiya",
+      "city": "Cartagena",
+      "region": "South America",
       "eligible": 15,
       "new": 0
     },
     {
-      "country": "Peru",
-      "city": "Cusco",
-      "region": "South America",
-      "eligible": 20,
-      "new": 0
-    },
-    {
-      "country": "Güney Kore",
-      "city": "Seul",
+      "country": "Japonya",
+      "city": "Kyoto",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Vietnam",
-      "city": "Hanoi",
+      "country": "Singapur",
+      "city": "Singapur",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Belçika",
-      "city": "Bruges",
+      "country": "Hollanda",
+      "city": "Amsterdam",
       "region": "Europe",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "ABD",
-      "city": "New York City",
+      "country": "Kanada",
+      "city": "Toronto",
       "region": "America",
       "eligible": 20,
       "new": 0
