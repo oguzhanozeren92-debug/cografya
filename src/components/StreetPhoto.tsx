@@ -120,8 +120,8 @@ export function StreetPhoto({
       onPointerUp={e=>{if(e.isPrimary)endSwipe(e.clientX,e.clientY);}}
       onPointerCancel={()=>{swipe.current=null;}} style={{touchAction:'pan-y'}}
       className={fullscreen
-      ? 'fixed inset-0 z-[120] h-[100dvh] w-screen overflow-hidden bg-[#071426]'
-      : 'relative h-full w-full overflow-hidden rounded-[20px] bg-[#112b45]'}>
+      ? 'fixed inset-0 z-[120] h-[100dvh] w-screen overflow-hidden bg-[#ffffff]'
+      : 'relative h-full w-full overflow-hidden rounded-xl bg-[#ffffff]'}>
       {gallery&&!fullscreen&&state!=='error'&&(
         <div aria-hidden="true" className="absolute inset-0 scale-110 bg-cover bg-center opacity-60 blur-xl"
           style={{backgroundImage:'url("'+src+'")'}}/>
@@ -134,18 +134,18 @@ export function StreetPhoto({
           onLoad={handleLoad} onError={handleError}/>
       )}
       {state==='loading'&&<div role="status"
-        className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#0b2341]/90 px-4 py-2 text-xs font-bold text-white">
+        className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#ffffff] px-4 py-2 text-xs font-bold text-[#16303f]">
         {t('Fotoğraf açılıyor...')}
       </div>}
       {state==='ready'&&(
         <button type="button" onClick={()=>{setFullscreen(v=>!v);setZoom(1);}}
           aria-label={t(fullscreen?'Tam ekrandan çık':'Fotoğrafı tam ekran göster')}
-          className="absolute right-3 top-[max(12px,env(safe-area-inset-top))] z-30 rounded-full border border-white/30 bg-[#0b2341]/90 p-2.5 text-white">
+          className="absolute right-3 top-[max(12px,env(safe-area-inset-top))] z-30 rounded-full border border-[#c3d0d2] bg-[#ffffff] p-2.5 text-[#16303f]">
           {fullscreen?<Minimize2 className="h-5 w-5"/>:<Maximize2 className="h-5 w-5"/>}
         </button>
       )}
       {fullscreen&&state==='ready'&&(
-        <div className="absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/20 bg-[#0b2341]/90 px-3 py-2 text-white">
+        <div className="absolute bottom-[max(20px,env(safe-area-inset-bottom))] left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-[#c3d0d2] bg-[#ffffff] px-3 py-2 text-[#16303f]">
           <button type="button" aria-label={t("Uzaklaştır")} disabled={zoom<=1} onClick={()=>setZoom(v=>Math.max(1,Math.round((v-0.25)*100)/100))} className="p-2 disabled:opacity-40"><Minus className="h-5 w-5"/></button>
           <span className="min-w-[45px] text-center text-xs font-bold">{Math.round(zoom*100)}%</span>
           <button type="button" aria-label={t("Yakınlaştır")} disabled={zoom>=2.5} onClick={()=>setZoom(v=>Math.min(2.5,Math.round((v+0.25)*100)/100))} className="p-2 disabled:opacity-40"><Plus className="h-5 w-5"/></button>
@@ -154,20 +154,20 @@ export function StreetPhoto({
       {state==='ready'&&(round.media.mode==='multires'||(gallery&&totalPhotos>=2))&&(
         <>
           <button type="button" aria-label={t("Fotoğrafta sola bak")} onClick={()=>changeFace(-1)}
-            className="absolute z-20 left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#0b2341]/75 p-2.5 text-white">
+            className="absolute z-20 left-2 top-1/2 -translate-y-1/2 rounded-full border border-[#c3d0d2] bg-[#ffffff] p-2.5 text-[#16303f]">
             <ChevronLeft className="h-5 w-5"/>
           </button>
           <button type="button" aria-label={t("Fotoğrafta sağa bak")} onClick={()=>changeFace(1)}
-            className="absolute z-20 right-2 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-[#0b2341]/75 p-2.5 text-white">
+            className="absolute z-20 right-2 top-1/2 -translate-y-1/2 rounded-full border border-[#c3d0d2] bg-[#ffffff] p-2.5 text-[#16303f]">
             <ChevronRight className="h-5 w-5"/>
           </button>
 {fullscreen
             ? null
-            : <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-center gap-2 bg-gradient-to-t from-[#071426]/85 to-transparent px-3 pb-2.5 pt-9">
+            : <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-center gap-2 bg-gradient-to-t from-[#ffffff] to-transparent px-3 pb-2.5 pt-9">
               {Array.from({length:totalPhotos},(_,i)=>(
                 <button key={i} type="button" onClick={()=>openFace(i)} aria-pressed={i===face}
                   aria-label={gallery?`${t('Fotoğraf')} ${i+1}/${totalPhotos}`:`${t(LABELS[i])} ${t('görünüş')}`}
-                  className={'h-11 w-11 overflow-hidden rounded-xl border-2 bg-[#112b45] '+(i===face?'border-[#ffbd89]':'border-white/35 opacity-75')}>
+                  className={'h-11 w-11 overflow-hidden rounded-xl border-2 bg-[#ffffff] '+(i===face?'border-[#e39b8d]':'border-[#c3d0d2] opacity-75')}>
                   <img src={streetPhotoUrl(useRemoteFallback&&media.mode==='multires'?{...media,staticBase:undefined}:media,FACES[i]||'f',i)}
                     alt="" loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover"/>
                 </button>
@@ -176,9 +176,9 @@ export function StreetPhoto({
         </>
       )}
       {state==='error'&&(
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#112b45] p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-[#ffba94]"/>
-          <p className="text-sm font-bold text-white">{failure}</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#ffffff] p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-[#a8321f]"/>
+          <p className="text-sm font-bold text-[#16303f]">{failure}</p>
           <button type="button" className="street-primary w-full max-w-[260px]"
             onClick={()=>{setRetry(x=>x+1);setFace(0);setState('loading');}}>
             <RefreshCcw className="h-4 w-4"/> {t('Tekrar dene')}

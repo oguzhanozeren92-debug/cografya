@@ -6,6 +6,7 @@ export const languageNames: Record<Language,string> = {
 };
 export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> = {
   "en": {
+    "Fotoğraf kaynakları": "Photo credits",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "A typical street corner in the Montmartre district of Paris.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Stephansplatz and St. Stephen's Cathedral in central Vienna.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Kultorvet square in Copenhagen's old town.",
@@ -483,6 +484,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "The viewing terrace at Gullfoss Waterfall in Iceland."
   },
   "es": {
+    "Fotoğraf kaynakları": "Créditos de las fotos",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Una esquina típica del barrio de Montmartre, en París.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "La Stephansplatz y la catedral de San Esteban, en el centro de Viena.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "La plaza Kultorvet, en el casco antiguo de Copenhague.",
@@ -916,6 +918,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terraza mirador de la cascada Gullfoss, en Islandia."
   },
   "de": {
+    "Fotoğraf kaynakları": "Bildnachweise",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Eine typische Straßenecke im Pariser Viertel Montmartre.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Der Stephansplatz mit dem Stephansdom im Zentrum Wiens.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Der Platz Kultorvet in der Kopenhagener Altstadt.",
@@ -1349,6 +1352,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Die Aussichtsterrasse am Gullfoss-Wasserfall in Island."
   },
   "fr": {
+    "Fotoğraf kaynakları": "Crédits photo",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Un coin de rue typique du quartier de Montmartre, à Paris.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "La Stephansplatz et la cathédrale Saint-Étienne, au centre de Vienne.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "La place Kultorvet, dans la vieille ville de Copenhague.",
@@ -1782,6 +1786,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "La terrasse d'observation de la cascade de Gullfoss, en Islande."
   },
   "pt": {
+    "Fotoğraf kaynakları": "Créditos das fotos",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Uma esquina típica do bairro de Montmartre, em Paris.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "A Stephansplatz e a Catedral de Santo Estêvão, no centro de Viena.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "A praça Kultorvet, no centro histórico de Copenhague.",
@@ -2215,6 +2220,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "O terraço panorâmico da cachoeira Gullfoss, na Islândia."
   },
   "ru": {
+    "Fotoğraf kaynakları": "Источники фотографий",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "Типичный уголок района Монмартр в Париже.",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "Площадь Штефансплац и собор Святого Стефана в центре Вены.",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "Площадь Культорвет в старом городе Копенгагена.",
@@ -2648,6 +2654,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "Смотровая площадка у водопада Гюдльфосс в Исландии."
   },
   "zh": {
+    "Fotoğraf kaynakları": "图片来源",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "巴黎蒙马特区一个典型的街角。",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "维也纳市中心的斯蒂芬广场和圣斯蒂芬大教堂。",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "哥本哈根老城区的库尔托维特广场。",
@@ -3081,6 +3088,7 @@ export const translations: Record<Exclude<Language,'tr'>,Record<string,string>> 
     "İzlanda'daki Gullfoss Şelalesi'nin seyir terası.": "冰岛古佛斯瀑布的观景台。"
   },
   "ja": {
+    "Fotoğraf kaynakları": "写真クレジット",
     "Paris'in Montmartre semtinde tipik bir sokak köşesi.": "パリ、モンマルトル地区の典型的な街角。",
     "Viyana'nın merkezindeki Stephansplatz ve Aziz Stephan Katedrali.": "ウィーン中心部のシュテファン広場とシュテファン大聖堂。",
     "Kopenhag'ın eski kent merkezindeki Kultorvet meydanı.": "コペンハーゲン旧市街のクルトーヴェット広場。",

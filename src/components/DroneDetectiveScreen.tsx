@@ -260,9 +260,9 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
     <section className="street-card space-y-2 p-3" aria-label={t('İpuçları')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-1.5 text-sm font-black">
-          <Lightbulb className="h-4 w-4 text-amber-200" /> {t('İpuçları')}
+          <Lightbulb className="h-4 w-4 text-[#7a5200]" /> {t('İpuçları')}
         </h2>
-        <span className="text-[11px] font-bold text-amber-200">
+        <span className="text-[12px] font-bold text-[#7a5200]">
           {hintCopy.maxPoints}: {droneHintPoints(5000,hintCount).toLocaleString(language)} {t('puan')}
         </span>
       </div>
@@ -270,12 +270,12 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
         <ol className="space-y-1.5" aria-live="polite">
           {Array.from({length:hintCount},(_,i)=>{
             const level = i + 1;
-            return <li key={level} className="rounded-xl border border-amber-200/20 bg-amber-200/10 px-3 py-2 text-xs leading-5 text-amber-50">
-              <strong className="mr-1 text-amber-200">{level}. {hintCopy.labels[i]}:</strong>
+            return <li key={level} className="rounded-xl border border-[#e0b53a] bg-[#fdf0c4] px-3 py-2 text-xs leading-5 text-[#7a5200]">
+              <strong className="mr-1 text-[#7a5200]">{level}. {hintCopy.labels[i]}:</strong>
               {level===3 ? (
                 <div className="mt-2 grid grid-cols-2 gap-2" aria-label={hintCopy.fourChoices}>
                   {(current.choices?.length===4 ? current.choices : droneHintChoices(current.id)).map(country=>
-                    <span key={country} className="rounded-lg border border-amber-200/25 bg-[#173653] px-2 py-2 text-center font-bold">
+                    <span key={country} className="rounded-lg border border-[#e0b53a] bg-[#ffffff] px-2 py-2 text-center font-bold">
                       {localizedCountryName(country,language)}
                     </span>
                   )}
@@ -292,31 +292,31 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
       {hintCount < DRONE_HINT_TOTAL ? (
         <button type="button" onClick={()=>{void unlockHint();}} disabled={!ready||hintBusy}
           className="street-secondary w-full disabled:opacity-50">
-          {native && hintCount>=1 ? <PlayCircle className="h-4 w-4 text-amber-200"/> : <Lightbulb className="h-4 w-4 text-amber-200"/>}
+          {native && hintCount>=1 ? <PlayCircle className="h-4 w-4 text-[#7a5200]"/> : <Lightbulb className="h-4 w-4 text-[#7a5200]"/>}
           {hintBusy ? hintCopy.loadingAd : native && hintCount>=1 ? hintCopy.watchAd : hintCopy.unlock}
-          <span className="text-xs text-amber-200">({hintCount + 1}/{DRONE_HINT_TOTAL}) · −20%</span>
+          <span className="text-xs text-[#7a5200]">({hintCount + 1}/{DRONE_HINT_TOTAL}) · −20%</span>
         </button>
-      ) : <p className="text-xs font-semibold text-blue-100/75">{hintCopy.allUsed}</p>}
+      ) : <p className="text-xs font-semibold text-[#0b5a7d]">{hintCopy.allUsed}</p>}
       {!native && hintCount>=1 && hintCount<DRONE_HINT_TOTAL &&
-        <p className="text-[11px] text-blue-100/65">{hintCopy.preview}</p>}
-      {hintError && <p className="text-xs font-semibold text-orange-200" role="alert">{hintError}</p>}
+        <p className="text-[12px] text-[#0b5a7d]">{hintCopy.preview}</p>}
+      {hintError && <p className="text-xs font-semibold text-[#a8321f]" role="alert">{hintError}</p>}
     </section>
   );
   return (
-    <div className="globriva-screen street-screen fixed inset-0 z-[66] overflow-y-auto overscroll-contain text-white">
+    <div className="globriva-screen street-screen fixed inset-0 z-[66] overflow-y-auto overscroll-contain text-[#16303f]">
       <main className="globriva-content mx-auto min-h-full w-full max-w-[600px] px-4 pb-10 pt-[max(16px,env(safe-area-inset-top))]">
         <header className="mb-4 flex items-center gap-3">
           <button type="button" onClick={close} aria-label="Ana ekrana dön" className="street-round-button">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-200 text-[#20445a]">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0b6b4f] text-[#20445a]">
             <Compass className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
             <h1 className="text-[19px] font-black leading-tight">{t("Drone'dan Konumu Bul")}</h1>
-            <p className="text-[11px] text-blue-200/80">{t('Havadan keşfet · Dünyada işaretle')}</p>
+            <p className="text-[12px] text-[#0b5a7d]">{t('Havadan keşfet · Dünyada işaretle')}</p>
           </div>
-          <button type="button" onClick={()=>setShowRank(v=>!v)} aria-label="Dron dünya ligi" className="street-round-button"><Trophy className="h-5 w-5 text-amber-300"/></button>
+          <button type="button" onClick={()=>setShowRank(v=>!v)} aria-label="Dron dünya ligi" className="street-round-button"><Trophy className="h-5 w-5 text-[#7a5200]"/></button>
           <button type="button" onClick={close} aria-label="Kapat" className="street-round-button">
             <X className="h-4 w-4" />
           </button>
@@ -325,9 +325,9 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
           <LocationLeaguePanel mode="drone" playerName={playerName} onBack={()=>setShowRank(false)}/>
         ):assetLoading||assetError ? (
           <section className="street-card mx-auto max-w-lg space-y-3 p-6 text-center">
-            <Compass className="mx-auto h-10 w-10 text-cyan-200"/>
+            <Compass className="mx-auto h-10 w-10 text-[#0b5a7d]"/>
             <h2 className="text-lg font-black">{t('Dron görüntü arşivi')}</h2>
-            <p className="text-sm leading-6 text-blue-100/80">
+            <p className="text-sm leading-6 text-[#0b5a7d]">
               {assetLoading?t('Lisanslı görüntüler hazırlanıyor...'):assetError}
             </p>
             {!assetLoading&&<button type="button" className="street-primary w-full"
@@ -339,18 +339,18 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
         ) : phase === 'finish' ? (
           <div className="space-y-4">
             <section className="street-card p-5 text-center">
-              <Trophy className="mx-auto mb-3 h-12 w-12 text-amber-300" />
-              <p className="text-sm font-bold text-blue-100/80">Drone turunu bitirdin!</p>
-              <h2 className="my-3 text-[42px] font-black text-[#ffda96] tabular-nums">{score.toLocaleString('tr-TR')}</h2>
+              <Trophy className="mx-auto mb-3 h-12 w-12 text-[#7a5200]" />
+              <p className="text-sm font-bold text-[#0b5a7d]">Drone turunu bitirdin!</p>
+              <h2 className="my-3 text-[42px] font-black text-[#7a5200] tabular-nums">{score.toLocaleString('tr-TR')}</h2>
               <p className="font-bold">/ {rows.length * 5000} {t('puan')}</p>
-              <div className="mt-4 rounded-2xl border border-amber-300/30 bg-amber-300/10 px-3 py-3" aria-live="polite">
-                <div className="text-xs font-extrabold tracking-widest text-amber-200">{language==='tr'?'GÖKYÜZÜ ROTASI · YILDIZLAR':'SKY ROUTE · STARS'}</div>
+              <div className="mt-4 rounded-xl border border-[#e0b53a] bg-[#fdf0c4] px-3 py-3" aria-live="polite">
+                <div className="text-xs font-extrabold tracking-widest text-[#7a5200]">{language==='tr'?'GÖKYÜZÜ ROTASI · YILDIZLAR':'SKY ROUTE · STARS'}</div>
                 <div className="mt-2"><GeoStarRow count={stageAward?.current ?? getGeoStars('drone','tour')} large animated={Boolean(stageAward?.gained)}/></div>
-                <p className="mt-2 text-[11px] text-slate-200">{language==='tr'?'Tur puanının %70/%80/%90’ıyla 1/2/3 yıldız.':'Earn 1/2/3 stars at 70/80/90% of tour points.'}</p>
-                {stageAward?.newBadges.map(b=><p key={b.id} className="mt-2 rounded-lg bg-amber-300/10 p-2 text-xs font-bold text-amber-100">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</p>)}
+                <p className="mt-2 text-[12px] text-[#0b5a7d]">{language==='tr'?'Tur puanının %70/%80/%90’ıyla 1/2/3 yıldız.':'Earn 1/2/3 stars at 70/80/90% of tour points.'}</p>
+                {stageAward?.newBadges.map(b=><p key={b.id} className="mt-2 rounded-lg bg-[#fdf0c4] p-2 text-xs font-bold text-[#7a5200]">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</p>)}
               </div>
-              <p className="mt-3 text-sm text-emerald-200">{t('Cihaz rekoru:')} {best.toLocaleString(language)}</p>
-              <div aria-live="polite" className="mt-3 rounded-xl bg-white/5 px-3 py-3 text-xs text-blue-100">
+              <p className="mt-3 text-sm text-[#0b6b4f]">{t('Cihaz rekoru:')} {best.toLocaleString(language)}</p>
+              <div aria-live="polite" className="mt-3 rounded-xl bg-[#e6edeb] px-3 py-3 text-xs text-[#0b5a7d]">
                 {saveState==='saving'?t('Skorun dünya ligine kaydediliyor...'):saveState==='saved'?t('Dünya ve haftalık lige kaydedildi!'):
                   saveState==='offline'?t('Cihaz rekorun saklandı. Dünya ligine bağlantı bekleniyor.'):
                   saveState==='error'?saveError:t('Skor kaydı hazırlanıyor...')}
@@ -359,12 +359,12 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
             </section>
             <section className="street-card space-y-2 p-4">
               {answered.map((answer, i) => (
-                <div key={answer.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs">
-                  <span className="font-black text-amber-200">{i + 1}.</span>
+                <div key={answer.id} className="flex items-center gap-2 rounded-xl border border-[#c3d0d2] bg-[#e6edeb] p-3 text-xs">
+                  <span className="font-black text-[#7a5200]">{i + 1}.</span>
                   <span className="min-w-0 flex-1 truncate">{answer.city}, {localizedCountryName(answer.country,language)}</span>
                   <span>{answer.skipped?t('Görüntü açılamadı'):formatKm(answer.km!)+' km'}</span>
-                  {answer.hintsUsed ? <span className="text-amber-200" title={hintCopy.usedLabel}>💡{answer.hintsUsed}</span> : null}
-                  <strong className="text-emerald-200">+{answer.points}</strong>
+                  {answer.hintsUsed ? <span className="text-[#7a5200]" title={hintCopy.usedLabel}>💡{answer.hintsUsed}</span> : null}
+                  <strong className="text-[#0b6b4f]">+{answer.points}</strong>
                 </div>
               ))}
             </section>
@@ -376,9 +376,9 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
+            <div className="flex items-center justify-between rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-3 py-2">
               <span className="text-sm font-black">🚁 {t('Konum')} {index + 1}/{rows.length}</span>
-              <span className="text-sm font-black text-[#ffda96]">{score.toLocaleString(language)} {t('puan')}</span>
+              <span className="text-sm font-black text-[#7a5200]">{score.toLocaleString(language)} {t('puan')}</span>
             </div>
             {(phase === 'view' || phase === 'guess') && (
               <section className="street-card overflow-hidden p-2">
@@ -394,10 +394,10 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
                     }}
                     onSkip={skipBroken}/>
                 </div>
-                <p className="px-2 pt-2 text-[11px] text-blue-100/75">{t('Fotoğrafı büyütebilir, sağ-sol oklarıyla diğer fotoğraflara geçebilirsin. Kaynak ve lisanslar tahminden sonra gösterilir.')}</p>
-                <p className="mx-2 mb-1 mt-2 rounded-lg border border-cyan-200/15 bg-cyan-200/10 px-3 py-2 text-xs leading-5 text-blue-50">
-                  <Compass className="mr-1 inline h-3.5 w-3.5 text-cyan-200"/>
-                  <strong className="mr-1 text-cyan-100">{hintCopy.photoGuideLabel}:</strong>
+                <p className="px-2 pt-2 text-[12px] text-[#0b5a7d]">{t('Fotoğrafı büyütebilir, sağ-sol oklarıyla diğer fotoğraflara geçebilirsin. Kaynak ve lisanslar tahminden sonra gösterilir.')}</p>
+                <p className="mx-2 mb-1 mt-2 rounded-lg border border-[#9cc4d1] bg-[#dcedf2] px-3 py-2 text-xs leading-5 text-[#0b5a7d]">
+                  <Compass className="mr-1 inline h-3.5 w-3.5 text-[#0b5a7d]"/>
+                  <strong className="mr-1 text-[#0b5a7d]">{hintCopy.photoGuideLabel}:</strong>
                   {current.photoFocus?.[language] || current.photoFocus?.en || current.photoFocus?.tr || dronePhotoFocus(current.id,language)}
                 </p>
               </section>
@@ -406,7 +406,7 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
             {phase === 'view' && (
               <section className="street-card space-y-3 p-4">
                 <h2 className="font-black">{t('Sence burası neresi? 🚁')}</h2>
-                <p className="text-sm leading-6 text-blue-100/75">{t('Dört yöne bak, fotoğrafı tam ekranda büyüt. Kıyıları, binaları, dağları ve araziyi incele. Sonra konumu haritada seç.')}</p>
+                <p className="text-sm leading-6 text-[#0b5a7d]">{t('Dört yöne bak, fotoğrafı tam ekranda büyüt. Kıyıları, binaları, dağları ve araziyi incele. Sonra konumu haritada seç.')}</p>
                 <button type="button" disabled={!ready||hintBusy} onClick={() => setPhase('guess')}
                   className="street-primary w-full disabled:opacity-50">
                   <MapPin className="h-5 w-5" /> {t('Haritada tahmin et')} <ArrowRight className="h-4 w-4" />
@@ -417,19 +417,19 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
               <div className="space-y-3">
                 {phase === 'result' && distance !== null && (
                   <section className="street-card space-y-1 p-4 text-center">
-                    <CheckCircle2 className="mx-auto mb-1 h-7 w-7 text-emerald-300" />
-                    <p className="text-sm text-blue-100/80">{t('Gerçek konuma uzaklığın')}</p>
-                    <p className="text-[32px] font-black text-[#ffbb91]">{formatKm(distance)} km</p>
-                    <p className="text-[25px] font-black text-[#8df3c0]">+{roundPoints.toLocaleString(language)} {t('puan')}</p>
+                    <CheckCircle2 className="mx-auto mb-1 h-7 w-7 text-[#0b6b4f]" />
+                    <p className="text-sm text-[#0b5a7d]">{t('Gerçek konuma uzaklığın')}</p>
+                    <p className="text-[32px] font-black text-[#a8321f]">{formatKm(distance)} km</p>
+                    <p className="text-[25px] font-black text-[#0b6b4f]">+{roundPoints.toLocaleString(language)} {t('puan')}</p>
                     <p className="pt-1 text-base font-black">{current.city}, {localizedCountryName(current.country,language)}</p>
                     {guessedCorrectCountry(guess,current.country)!==null&&(
-                      <p className="text-sm font-bold text-[#ffdc95]">
+                      <p className="text-sm font-bold text-[#7a5200]">
                         {guessedCorrectCountry(guess,current.country)?t('Ülkeyi doğru buldun!'):t('Ülke tahminin farklı çıktı.')}
                       </p>
                     )}
-                    <button type="button" onClick={()=>{setFactOpen(true);setFactRead(true)}} aria-haspopup="dialog" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-cyan-200/50 bg-cyan-200/10 px-4 text-xs font-black text-cyan-100"><span className="text-lg" aria-hidden="true">ⓘ</span>{t('Bu konum hakkında bilgi')}</button>
+                    <button type="button" onClick={()=>{setFactOpen(true);setFactRead(true)}} aria-haspopup="dialog" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#9cc4d1] bg-[#dcedf2] px-4 text-xs font-black text-[#0b5a7d]"><span className="text-lg" aria-hidden="true">ⓘ</span>{t('Bu konum hakkında bilgi')}</button>
                     {panorama.media.mode==='gallery' ? (
-                      <div className="pt-3 space-y-1 text-[11px] leading-5 text-blue-100/70">
+                      <div className="pt-3 space-y-1 text-[12px] leading-5 text-[#0b5a7d]">
                         {panorama.media.images.map((photo,i)=>(
                           <p key={photo.url}>
                             {t('Fotoğraf')} {i+1}: {photo.credit.artist} ·{' '}
@@ -439,7 +439,7 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
                         ))}
                       </div>
                     ) : (
-                      <p className="pt-3 text-[11px] leading-5 text-blue-100/70">
+                      <p className="pt-3 text-[12px] leading-5 text-[#0b5a7d]">
                         {t('Fotoğraf:')} {current.artist} · <a href={current.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{current.license}</a>
                         {' '}· <a href={current.source} target="_blank" rel="noopener noreferrer" className="underline">Kaynak / lisans</a>
                       </p>
@@ -447,7 +447,7 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
                   </section>
                 )}
                 <section className="street-card space-y-3 p-3">
-                  {phase === 'guess' && <p className="px-1 text-xs text-blue-100/80">{t('Haritaya dokun; yakınlaştırıp sürükleyerek ayrıntılı konum seçebilirsin.')}</p>}
+                  {phase === 'guess' && <p className="px-1 text-xs text-[#0b5a7d]">{t('Haritaya dokun; yakınlaştırıp sürükleyerek ayrıntılı konum seçebilirsin.')}</p>}
                   <StreetWorldMap guess={guess}
                     actual={phase === 'result' ? { lat: current.lat, lng: current.lng } : null}
                     onGuess={setGuess} locked={phase === 'result'} />
@@ -461,7 +461,7 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
                       </button>
                     </>
                   ) : (
-                    <p className="text-center text-xs font-semibold text-blue-100/70">{t('Konum otomatik değişecek.')}</p>
+                    <p className="text-center text-xs font-semibold text-[#0b5a7d]">{t('Konum otomatik değişecek.')}</p>
                   )}
                 </section>
               </div>
@@ -469,16 +469,16 @@ export function DroneDetectiveScreen({ onClose, onGameComplete, playerName }: { 
           </div>
         )}
         {phase==='result'&&factOpen&&(
-          <div role="presentation" onClick={()=>setFactOpen(false)} className="fixed inset-0 z-[180] flex items-center justify-center bg-[#061323]/90 p-4 backdrop-blur-sm">
-            <section role="dialog" aria-modal="true" aria-labelledby="droneFactTitle" onClick={e=>e.stopPropagation()} className="w-full max-w-md rounded-[23px] border border-amber-200/35 bg-gradient-to-b from-[#26475a] to-[#092238] p-5 shadow-2xl">
-              <div className="mb-3 flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-200"><span>✦ Globriva · {t('Keşif notu')}</span><button autoFocus type="button" onClick={()=>setFactOpen(false)} aria-label={t('Kapat')} className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-xl">×</button></div>
+          <div role="presentation" onClick={()=>setFactOpen(false)} className="fixed inset-0 z-[180] flex items-center justify-center gv-mask p-4 ">
+            <section role="dialog" aria-modal="true" aria-labelledby="droneFactTitle" onClick={e=>e.stopPropagation()} className="w-full max-w-md rounded-xl border border-[#e0b53a] bg-gradient-to-b from-[#ffffff] to-[#ffffff] p-5 ">
+              <div className="mb-3 flex items-center justify-between text-xs font-black uppercase tracking-wider text-[#7a5200]"><span>✦ Globriva · {t('Keşif notu')}</span><button autoFocus type="button" onClick={()=>setFactOpen(false)} aria-label={t('Kapat')} className="grid h-10 w-10 place-items-center rounded-full border border-[#c3d0d2] bg-[#e6edeb] text-xl">×</button></div>
               <h3 id="droneFactTitle" className="text-xl font-black">{t(current.city)} · {localizedCountryName(current.country,language)}</h3>
-              <p className="mt-4 text-sm leading-6 text-blue-50">{t(current.fact)}</p>
-              <a href={current.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs font-semibold text-amber-200 underline">{t('Görüntü kaynağı')}</a>
+              <p className="mt-4 text-sm leading-6 text-[#0b5a7d]">{t(current.fact)}</p>
+              <a href={current.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs font-semibold text-[#7a5200] underline">{t('Görüntü kaynağı')}</a>
             </section>
           </div>
         )}
-        <p className="mt-5 text-center text-[11px] leading-5 text-blue-200/65">
+        <p className="mt-5 text-center text-[12px] leading-5 text-[#0b5a7d]">
           {t('Lisanslı konum fotoğrafları · Fotoğraflar arasında geçiş ve tam ekran.')}
           {t('Puanlar önce cihazda, Supabase kurulduysa dünya ve haftalık ligde saklanır.')}
         </p>

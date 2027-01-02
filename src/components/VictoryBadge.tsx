@@ -32,7 +32,7 @@ export default function VictoryBadge({ size = 78 }: { size?: number }) {
     <div className="atlas-victory-badge relative mx-auto" style={{ height: size, width: size }}>
       {!reduceMotion && <Lottie animationData={animationData} loop autoplay className="absolute inset-0 h-full w-full" />}
       <div className="atlas-victory-center absolute inset-0 flex items-center justify-center">
-        <Trophy className="h-[39%] w-[39%] text-amber-100 drop-shadow-[0_2px_6px_rgba(249,188,69,.5)]" strokeWidth={1.8} />
+        <Trophy className="h-[39%] w-[39%] text-[#7a5200] " strokeWidth={1.8} />
       </div>
     </div>
   );

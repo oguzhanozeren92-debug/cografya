@@ -207,21 +207,21 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
           if (event.touches.length === 1) handleStart(event.touches[0].clientX, event.touches[0].clientY);
         }}
         onTouchMove={handleTouchMove} onTouchEnd={handleEnd}>
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={scale} fill="#0b1329" stroke="#1e293b" strokeWidth="3" />
-        <path d={pathGenerator(graticule) || ''} fill="none" stroke="#1e293b" strokeWidth="0.5" />
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={scale} fill="#a9d6e0" stroke="#7fb4c2" strokeWidth="3" />
+        <path d={pathGenerator(graticule) || ''} fill="none" stroke="#8fc3d0" strokeWidth="0.6" />
         {countries.map((country, index) => {
           const d = pathGenerator(country as never);
           if (!d) return null;
           const selected = highlight && String(country.id) === String(targetId);
           return <path key={country.id ?? index} d={d}
-            fill={selected ? '#ef4444' : '#1e3a8a'}
-            stroke={selected ? '#ffdac0' : '#0f172a'}
-            strokeWidth={selected ? 1.6 : 0.5}
+            fill={selected ? '#d8432f' : '#f4f5ef'}
+            stroke={selected ? '#8c2415' : '#9fb0a6'}
+            strokeWidth={selected ? 1.8 : 0.8}
             className={selected ? 'atlas-globe-country-target' : 'transition-colors duration-300'} />;
         })}
         {phase === 'locking' && targetCenter && (
           <g className="atlas-globe-reticle" transform={`translate(${targetCenter[0]} ${targetCenter[1]})`}
-            fill="none" stroke="#ffe9b9" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
+            fill="none" stroke="#16303f" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
             <circle className="atlas-globe-reticle-ring" r="35" />
             <circle r="12" strokeWidth="1.3" opacity=".9" />
             <path d="M -53 0 H -26 M 26 0 H 53 M 0 -53 V -26 M 0 26 V 53" />

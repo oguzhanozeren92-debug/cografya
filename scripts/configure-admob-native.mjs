@@ -73,6 +73,11 @@ if (iosId) {
       const last = xml.lastIndexOf('</dict>');
       xml = xml.slice(0,last) + '\t<key>SKAdNetworkItems</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>SKAdNetworkIdentifier</key>\n\t\t\t<string>cstr6suwn9.skadnetwork</string>\n\t\t</dict>\n\t</array>\n' + xml.slice(last);
     }
+    // Açık zeminli arayüz: karanlık moddaki telefonlarda da saat ve pil koyu renkte kalsın.
+    if (!xml.includes('<key>UIUserInterfaceStyle</key>')) {
+      const last = xml.lastIndexOf('</dict>');
+      xml = xml.slice(0,last) + '\t<key>UIUserInterfaceStyle</key>\n\t<string>Light</string>\n' + xml.slice(last);
+    }
     return xml;
   })) { updated++; console.log('iOS AdMob App ID configured.'); }
 }

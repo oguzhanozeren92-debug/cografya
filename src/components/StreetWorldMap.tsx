@@ -123,7 +123,7 @@ export function StreetWorldMap({
     const toScreen=()=>ctx.setTransform(dpr,0,0,dpr,0,0);
     toScreen();
     const sea=ctx.createLinearGradient(0,0,0,h);
-    sea.addColorStop(0,'#0f3b6b');sea.addColorStop(1,'#08264d');
+    sea.addColorStop(0,'#a9d6e0');sea.addColorStop(1,'#a9d6e0');
     ctx.fillStyle=sea;ctx.fillRect(0,0,w,h);
     toWorld();
     const ready=!!satellite?.naturalWidth;
@@ -335,13 +335,13 @@ export function StreetWorldMap({
   };
   return (
     <div className="street-map">
-      <div className="relative overflow-hidden rounded-[20px] border border-[#8fc3e6]/40 bg-[#0c2f59] shadow-[0_10px_26px_rgba(0,8,26,.45)]">
+      <div className="relative overflow-hidden rounded-xl border border-[#9cc4d1] bg-[#ffffff] ">
         <canvas ref={canvasRef}
           className={'block w-full select-none '+(locked?'h-[min(40dvh,320px)] min-h-[260px]':'h-[min(50dvh,430px)] min-h-[310px]')}
           style={{touchAction:'none',cursor:locked?'grab':'crosshair'}}
           role="application" aria-label={t("Dünya haritası. İki parmakla yakınlaştır, bir parmakla sürükle, dokunarak konum seç.")}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}/>
-        <div className="pointer-events-none absolute bottom-2.5 left-2.5 max-w-[78%] rounded-full border border-white/20 bg-[#0c223c]/85 px-3 py-1.5 text-[11px] font-bold text-white">
+        <div className="pointer-events-none absolute bottom-2.5 left-2.5 max-w-[78%] rounded-full border border-[#c3d0d2] bg-[#ffffff] px-3 py-1.5 text-[12px] font-bold text-[#16303f]">
           {locked?'🟠 '+t('Tahmin')+' · 🟢 '+t('Gerçek konum'):guess?'📍 '+t('Tahminin seçildi'):'🌍 '+t('Haritada bir yere dokun')}
         </div>
         <div className="absolute right-2.5 top-2.5 z-10 flex flex-col gap-2">
@@ -353,7 +353,7 @@ export function StreetWorldMap({
       {!locked&&<div className="-mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1" style={{scrollbarWidth:'none'}}>
         {REGIONS.map(region=>(
           <button key={region.code} type="button" onClick={()=>focus(region)}
-            className="min-h-9 flex-none rounded-full border border-cyan-200/30 bg-white/10 px-3 text-xs font-extrabold text-cyan-50 active:scale-[.96]"
+            className="min-h-9 flex-none rounded-full border border-[#9cc4d1] bg-[#e6edeb] px-3 text-xs font-extrabold text-[#0b5a7d] active:scale-[.96]"
             aria-label={streetRegionLabel(region.code,language)+' '+t('haritasına yakınlaştır')}>
             {streetRegionLabel(region.code,language)}
           </button>

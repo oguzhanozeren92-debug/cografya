@@ -13,8 +13,8 @@ export const SocialAuth: React.FC<SocialAuthProps> = ({
     <div className="w-full max-w-sm mx-auto flex flex-col gap-3 my-4">
       {/* Ayraç Çizgisi */}
       <div className="relative flex items-center justify-center my-2">
-        <div className="border-t border-slate-700 w-full"></div>
-        <span className="bg-slate-900 px-3 text-xs text-slate-400 uppercase tracking-wider absolute">
+        <div className="border-t border-[#c3d0d2] w-full"></div>
+        <span className="bg-[#ffffff] px-3 text-xs text-[#0b5a7d] uppercase tracking-wider absolute">
           veya
         </span>
       </div>
@@ -23,7 +23,7 @@ export const SocialAuth: React.FC<SocialAuthProps> = ({
       <button
         onClick={onGoogleLogin}
         type="button"
-        className="w-full flex items-center justify-center gap-3 bg-white hover:bg-gray-100 text-gray-800 font-medium py-2.5 px-4 rounded-xl transition-all shadow-md active:scale-[0.98]"
+        className="w-full flex items-center justify-center gap-3 bg-white hover:bg-[#ffffff] text-gray-800 font-medium py-2.5 px-4 rounded-xl transition-all  active:scale-[0.98]"
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24">
           <path
@@ -50,7 +50,7 @@ export const SocialAuth: React.FC<SocialAuthProps> = ({
       <button
         onClick={onFacebookLogin}
         type="button"
-        className="w-full flex items-center justify-center gap-3 bg-[#1877F2] hover:bg-[#166fe5] text-white font-medium py-2.5 px-4 rounded-xl transition-all shadow-md active:scale-[0.98]"
+        className="w-full flex items-center justify-center gap-3 bg-[#ffffff] hover:bg-[#ffffff] text-[#16303f] font-medium py-2.5 px-4 rounded-xl transition-all  active:scale-[0.98]"
       >
         <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />

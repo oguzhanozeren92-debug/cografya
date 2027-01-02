@@ -34,28 +34,28 @@ export function PlayerSafetyActions({playerId,playerName,context,onBlocked}:{
  }
  return <>
   <button type="button" title={m[0]} aria-label={m[0]+': '+playerName} onClick={()=>{setOpen(true);setStatus('');setError('');}}
-   className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:bg-white/15">
+   className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-lg border border-[#c3d0d2] bg-[#e6edeb] text-[#0b5a7d] hover:bg-[#e6edeb]">
    <MoreHorizontal size={18}/>
   </button>
   {open&&createPortal(<div role="presentation" onClick={()=>setOpen(false)}
-    className="fixed inset-0 z-[240] flex items-center justify-center bg-[#030917]/90 p-4 text-white">
+    className="fixed inset-0 z-[240] flex items-center justify-center gv-mask p-4 text-[#16303f]">
    <section role="dialog" aria-modal="true" aria-label={m[0]} onClick={e=>e.stopPropagation()}
-    className="w-full max-w-sm rounded-3xl border border-cyan-200/25 bg-[#102840] p-5 shadow-2xl">
+    className="w-full max-w-sm rounded-xl border border-[#9cc4d1] bg-[#ffffff] p-5 ">
     <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black">{m[0]}</h2>
      <button type="button" onClick={()=>setOpen(false)} aria-label={m[3]}><X size={22}/></button></div>
-    <p className="mt-2 break-all text-sm text-slate-200">{playerName}</p>
-    <label className="mt-5 block text-xs font-bold text-slate-200" htmlFor={'report-'+playerId}>{m[4]}</label>
+    <p className="mt-2 break-all text-sm text-[#0b5a7d]">{playerName}</p>
+    <label className="mt-5 block text-xs font-bold text-[#0b5a7d]" htmlFor={'report-'+playerId}>{m[4]}</label>
     <select id={'report-'+playerId} value={reason} onChange={e=>setReason(e.target.value as ReportReason)}
-      className="mt-2 w-full rounded-xl border border-white/20 bg-[#091a30] p-3 text-sm text-white">
+      className="mt-2 w-full rounded-xl border border-[#c3d0d2] bg-[#ffffff] p-3 text-sm text-[#16303f]">
      <option value="offensive_name">{m[5]}</option><option value="harassment">{m[6]}</option>
      <option value="other">{m[7]}</option>
     </select>
     <button type="button" disabled={busy||!!status} onClick={()=>{void report();}}
-      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-200 px-4 text-sm font-bold text-slate-950 disabled:opacity-50"><Flag size={17}/>{m[8]}</button>
+      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-4 text-sm font-bold text-slate-950 disabled:opacity-50"><Flag size={17}/>{m[8]}</button>
     <button type="button" disabled={busy} onClick={()=>{void block();}}
-      className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-rose-300/35 bg-rose-300/10 px-4 text-sm font-bold text-rose-100"><Ban size={17}/>{m[2]}</button>
-    {status&&<p role="status" className="mt-3 text-xs text-emerald-200">{status}</p>}
-    {error&&<p role="alert" className="mt-3 text-xs text-rose-200">{error}: <a href="mailto:oguzhanozeren92@gmail.com" className="underline">support</a></p>}
+      className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#e39b8d] bg-[#fae0da] px-4 text-sm font-bold text-[#a8321f]"><Ban size={17}/>{m[2]}</button>
+    {status&&<p role="status" className="mt-3 text-xs text-[#0b6b4f]">{status}</p>}
+    {error&&<p role="alert" className="mt-3 text-xs text-[#a8321f]">{error}: <a href="mailto:oguzhanozeren92@gmail.com" className="underline">support</a></p>}
    </section>
   </div>,document.body)}
  </>;

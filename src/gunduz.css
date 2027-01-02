@@ -1,0 +1,98 @@
+/* Globriva — "Gündüz haritası" görünümü.
+   Renkler basılı yol haritasından: kara, su, park, otoyol sarısı ve tabela yeşili.
+   Parlama, uzay zemini ve renk geçişi yok; fotoğraflar gerçek. */
+:root{
+  --gv-land:#f4f5ef;--gv-water:#c9e4ea;--gv-ink:#16303f;--gv-muted:#4a5f6d;--gv-line:#c3d0d2;
+  --gv-sign:#0b6b4f;--gv-road:#f6c945;--gv-pin:#d8432f;--gv-park:#d3e6c6;--gv-card:#fff;
+}
+html,body,#root{background:var(--gv-water)}
+.globriva-app-root{background:var(--gv-water) url(/home/harita-zemin.svg) center top/640px auto!important;color:var(--gv-ink)}
+.gv-home{background:var(--gv-water) url(/home/harita-zemin.svg) center top/640px auto;color:var(--gv-ink);scrollbar-width:none}
+.gv-home::-webkit-scrollbar{display:none}
+.gv-home-inner{width:100%;max-width:490px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
+.gv-home button{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gv-home button:focus-visible,.gv-home a:focus-visible,.gv-home select:focus-visible{outline:3px solid var(--gv-ink);outline-offset:2px}
+.gv-home button:active{transform:translateY(1px)}
+.gv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.gv-brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.gv-brand img{border-radius:9px}
+.gv-top-actions{display:flex;gap:6px;min-width:0}
+.gv-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px;height:40px;padding:0 9px;border:1px solid var(--gv-line);border-radius:10px;background:var(--gv-card);font-size:13px;font-weight:700}
+.gv-chip select{width:38px;background:transparent;font-weight:700;text-transform:uppercase;outline:none;color:inherit}
+.gv-player span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-name{margin-bottom:12px;padding:13px;border-radius:12px;background:var(--gv-road)}
+.gv-name label{display:block;margin-bottom:8px;font-size:15px;font-weight:700}
+.gv-name div{display:flex;gap:8px}
+.gv-name input{flex:1;min-width:0;height:46px;padding:0 12px;border:1px solid var(--gv-ink);border-radius:10px;background:#fff;font-size:16px;color:var(--gv-ink)}
+.gv-name button{height:46px;padding:0 16px;border-radius:10px;background:var(--gv-ink);color:#fff;font-weight:700}
+.gv-name button:disabled{opacity:.55}.gv-name p{margin-top:8px;font-size:13px;color:#8c2415}
+.gv-photo{position:relative;display:block;width:100%;overflow:hidden;isolation:isolate}
+.gv-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gv-photo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0c222fe6 0,#0c222fa6 38%,transparent 72%)}
+.gv-hero{overflow:hidden;border-radius:16px;background:var(--gv-card)}
+.gv-hero-main{height:clamp(290px,84vw,370px)}
+.gv-hero-copy{position:absolute;left:16px;right:16px;bottom:16px;color:#fff}
+.gv-hero-copy strong{display:block;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.gv-hero-copy small{display:block;max-width:31ch;margin:6px 0 13px;font-size:15px;line-height:1.35}
+/* yol tabelası: yeşil zemin, içeride ince beyaz çizgi */
+.gv-sign{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px;border-radius:9px;background:var(--gv-sign);color:#fff;font-size:18px;font-weight:700;box-shadow:inset 0 0 0 2px var(--gv-sign),inset 0 0 0 4px #fff}
+.gv-hero-rank{display:flex;align-items:center;gap:9px;width:100%;min-height:50px;padding:0 14px;font-size:14px;font-weight:700}
+.gv-hero-rank span{flex:1}.gv-hero-rank svg:first-child{color:#9a6b00}
+.gv-duo{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-top:10px}
+.gv-world,.gv-daily{min-height:132px;border-radius:14px}
+.gv-world>span{position:absolute;left:13px;right:13px;bottom:12px;color:#fff}
+.gv-world strong,.gv-daily strong{display:block;font-size:19px;line-height:1.12;font-weight:800}
+.gv-world small{display:block;margin-top:4px;font-size:13px;line-height:1.3}
+.gv-daily{display:flex;flex-direction:column;justify-content:space-between;padding:13px;background:var(--gv-road)}
+.gv-daily small{font-size:14px;font-weight:700}
+.gv-daily-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.gv-daily-bar i{height:9px;border-radius:2px;background:#fff9}.gv-daily-bar i.on{background:var(--gv-ink)}
+.gv-heading{margin:20px 0 9px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.gv-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gv-tile{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:var(--gv-card)}
+.gv-tile img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover}
+.gv-tile span{display:block;padding:9px 12px 12px}
+.gv-tile strong{display:block;font-size:17px;line-height:1.15;font-weight:700}
+.gv-tile small{display:block;margin-top:3px;font-size:13px;line-height:1.3;color:var(--gv-muted)}
+.gv-rows{margin-top:14px;overflow:hidden;border-radius:14px;background:var(--gv-card)}
+.gv-rows button{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 14px}
+.gv-rows button+button{border-top:1px solid var(--gv-line)}
+.gv-rows button>svg:first-child{color:var(--gv-sign);flex:none}
+.gv-rows span{flex:1}.gv-rows strong{display:block;font-size:16px;font-weight:700}.gv-rows small{display:block;font-size:13px;line-height:1.3;color:var(--gv-muted)}
+.gv-offline{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;font-size:13px;color:var(--gv-muted)}
+.gv-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin-top:10px;font-size:13px}
+.gv-foot a,.gv-foot button{display:inline-flex;align-items:center;gap:5px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+/* ── öteki ekranlar ── */
+.gv-mask{background:#16303fb3!important}
+.globriva-screen:not(.gv-home){background:var(--gv-land)!important}
+/* ana eylem: tabela yeşili */
+button[class*="bg-[#d8432f]"],a[class*="bg-[#d8432f]"]{background:var(--gv-sign)!important;color:#fff!important}
+button[class*="bg-[#d8432f]"] *{color:inherit!important}
+span[class*="bg-[#d8432f]"],div[class*="bg-[#d8432f]"]:not(:has(*)){color:#fff!important}
+.weekly-gold-text{background:none!important;-webkit-text-fill-color:#7a5200!important}
+:is(.weekly-photo,.weekly-stage-grid,.daily-hero::before,.explore-hero::before,.weekly-teaser::before){display:none!important}
+.option-btn.option-btn-correct,.option-btn.option-btn-correct *{color:#fff!important}
+.option-btn.option-btn-wrong,.option-btn.option-btn-wrong *{color:#fff!important}
+.option-btn.option-btn-correct::before{display:none}
+.option-btn .font-medium{font-size:16px;font-weight:600}
+.globriva-game-shell .atlas-geo-flow-quiz .atlas-geo-world-frame{position:relative;width:calc(100% - 20px);max-width:520px;height:100%;aspect-ratio:auto;overflow:hidden;border:1px solid #7fb4c2;border-radius:12px;background:#a9d6e0}
+.atlas-geo-flow-quiz .atlas-geo-world-frame>div{position:absolute;inset:0}
+.atlas-geo-flow-quiz .atlas-geo-world-frame svg{max-width:none}
+.gv-country{position:relative;overflow:hidden;margin-top:14px;border-radius:12px;background:var(--gv-ink);animation:gv-in .35s ease-out}
+.gv-country img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gv-country figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;color:#fff}
+.gv-country strong{font-size:16px;font-weight:700}
+.gv-country small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#c9d8de}
+.atlas-geo-flow-quiz .atlas-geo-world-frame>.gv-country-map{position:absolute;inset:auto 8px 8px;margin:0}
+.gv-country-map img{aspect-ratio:2.5}
+@keyframes gv-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.gv-country{animation:none}}
+.globriva-game-shell .atlas-geo-flow-quiz .atlas-geo-world-stage{padding:0 0 8px!important}
+.game-question-scroll .option-btn{min-height:66px}
+.globriva-awards-screen::before,.globriva-awards-screen::after{display:none}
+@media (max-width:400px){.gv-player span{display:none}.gv-brand{font-size:20px;gap:6px}.gv-chip{padding:0 7px}}
+.gv-chip svg{flex:none}
+.gv-country figcaption{display:block}.gv-country strong,.gv-country small{display:block;line-height:1.3}
+span[class*="bg-[#0b6b4f]"],div[class*="bg-[#0b6b4f]"]{color:#fff}
+div[class*="bg-[#0b6b4f]"]>svg,span[class*="bg-[#0b6b4f]"]>svg{color:#fff!important}

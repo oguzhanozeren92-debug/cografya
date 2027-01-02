@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appId: 'com.oguzhanozeren.cografya',
   appName: 'Globriva',
   webDir: 'dist',
-  backgroundColor: '#060818',
+  backgroundColor: '#c9e4ea',
 };
 
 export default config;

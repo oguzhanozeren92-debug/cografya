@@ -346,9 +346,9 @@ export function StreetDetectiveScreen({
   };
   const banner=(message:string)=>(
     <section className="street-card p-5 text-center">
-      <Camera className="mx-auto mb-3 h-9 w-9 text-[#ffba94]"/>
+      <Camera className="mx-auto mb-3 h-9 w-9 text-[#a8321f]"/>
       <h2 className="text-lg font-black">{t('Sokak Dedektifi hazırlanıyor')}</h2>
-      <p className="mt-3 text-sm leading-6 text-blue-100/80">{t(message)}</p>
+      <p className="mt-3 text-sm leading-6 text-[#0b5a7d]">{t(message)}</p>
       <button type="button" className="street-secondary mt-4 w-full" onClick={()=>{void newGame();}}>
         <RefreshCcw className="h-4 w-4"/> {t('Yeniden kontrol et')}
       </button>
@@ -370,18 +370,18 @@ export function StreetDetectiveScreen({
     return <section className="street-card space-y-3 p-3">
       <div className="flex items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-sm font-black">
-          <Lightbulb className="h-4 w-4 text-amber-200"/> {t('İpuçları')}
+          <Lightbulb className="h-4 w-4 text-[#7a5200]"/> {t('İpuçları')}
         </h2>
-        <span className="text-xs font-extrabold text-amber-200">
+        <span className="text-xs font-extrabold text-[#7a5200]">
           {t('Bu tur:')} {MAX_ROUND_POINTS[hintCount].toLocaleString(language)} {t('puan')}
         </span>
       </div>
       {clues.length>0&&<div className="space-y-2">
-        {clues.map(clue=><div key={clue.level} className="rounded-xl border border-amber-200/20 bg-amber-200/10 px-3 py-2 text-xs text-amber-50">
+        {clues.map(clue=><div key={clue.level} className="rounded-xl border border-[#e0b53a] bg-[#fdf0c4] px-3 py-2 text-xs text-[#7a5200]">
           <span className="mr-2 font-extrabold">{displayedHintNames[clue.level-1]}:</span>
           {clue.kind==='choices'&&clue.options?(
             <div className="mt-2 grid grid-cols-2 gap-2" aria-label={t('Dördüncü ipucunun ülke seçenekleri')}>
-              {clue.options.map(country=><div key={country} className="rounded-xl border border-amber-200/20 bg-[#1a3d57] px-2 py-2 text-center font-bold">
+              {clue.options.map(country=><div key={country} className="rounded-xl border border-[#e0b53a] bg-[#ffffff] px-2 py-2 text-center font-bold">
                 {localizedCountryName(country,language)}
               </div>)}
             </div>
@@ -395,34 +395,34 @@ export function StreetDetectiveScreen({
           {native?<PlayCircle className="h-4 w-4"/>:<Lightbulb className="h-4 w-4"/>}
           {hintBusy?t('İpucu hazırlanıyor...'):earnedHintLevel===hintCount+1?t('İpucunu tekrar yükle'):
             native?t('Reklam izle ve ipucunu aç'):t('İpucunu aç')}
-          <span className="ml-1 text-amber-200">
+          <span className="ml-1 text-[#7a5200]">
             {displayedHintNames[hintCount]} · -{(MAX_ROUND_POINTS[hintCount]-MAX_ROUND_POINTS[hintCount+1]).toLocaleString(language)}
           </span>
         </button>
-      ):<p className="text-xs font-semibold text-blue-100/70">{language==='tr'?'Tüm ipuçları açıldı.':'All hints revealed.'}</p>}
-      {!native&&hintCount<availableHints&&<p className="text-[11px] text-blue-100/65">
+      ):<p className="text-xs font-semibold text-[#0b5a7d]">{language==='tr'?'Tüm ipuçları açıldı.':'All hints revealed.'}</p>}
+      {!native&&hintCount<availableHints&&<p className="text-[12px] text-[#0b5a7d]">
         {t('Web önizlemesinde reklam gösterilmez; mobil uygulamada ödüllü reklam gerekir.')}
       </p>}
-      {hintError&&<p role="alert" className="text-xs font-semibold text-orange-200">{hintError}</p>}
+      {hintError&&<p role="alert" className="text-xs font-semibold text-[#a8321f]">{hintError}</p>}
     </section>;
   };
 
   return (
-    <div className="globriva-screen street-screen fixed inset-0 z-[65] overflow-y-auto overscroll-contain text-white">
+    <div className="globriva-screen street-screen fixed inset-0 z-[65] overflow-y-auto overscroll-contain text-[#16303f]">
       <main className="globriva-content mx-auto min-h-full w-full max-w-[600px] px-4 pb-10 pt-[max(16px,env(safe-area-inset-top))]">
         <header className="mb-4 flex items-center gap-3">
           <button type="button" onClick={close} aria-label={t('Ana ekrana dön')} className="street-round-button">
             <ArrowLeft className="h-5 w-5"/>
           </button>
-          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#ffab88] text-[#253859]">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#d8432f] text-[#253859]">
             <Camera className="h-5 w-5"/>
           </span>
           <div className="min-w-0 flex-1">
             <h1 className="text-[19px] font-black leading-tight">{t('Sokak Dedektifi')}</h1>
-            <p className="text-[11px] text-blue-200/80">{t('Fotoğrafa bak, ülkedeki konumu işaretle!')}</p>
+            <p className="text-[12px] text-[#0b5a7d]">{t('Fotoğrafa bak, ülkedeki konumu işaretle!')}</p>
           </div>
           <button type="button" onClick={()=>setShowRank(v=>!v)} aria-label={t('Dünya Sıralaması')} className="street-round-button">
-            <Trophy className="h-5 w-5 text-[#ffd58c]"/>
+            <Trophy className="h-5 w-5 text-[#7a5200]"/>
           </button>
           <button type="button" onClick={close} aria-label={t('Kapat')} className="street-round-button">
             <X className="h-4 w-4"/>
@@ -435,18 +435,18 @@ export function StreetDetectiveScreen({
         ):phase==='finish'?(
           <div className="space-y-4">
             <section className="street-card p-5 text-center">
-              <Medal className="mx-auto mb-3 h-12 w-12 text-[#ffce7d]"/>
-              <p className="text-sm font-bold text-blue-100/80">{t('Ülke turunu tamamladın!')}</p>
-              <h2 className="my-3 text-[42px] font-black text-[#ffda96] tabular-nums">{score.toLocaleString(language)}</h2>
+              <Medal className="mx-auto mb-3 h-12 w-12 text-[#7a5200]"/>
+              <p className="text-sm font-bold text-[#0b5a7d]">{t('Ülke turunu tamamladın!')}</p>
+              <h2 className="my-3 text-[42px] font-black text-[#7a5200] tabular-nums">{score.toLocaleString(language)}</h2>
               <p className="font-bold">/ 25.000 {t('puan')}</p>
-              <div className="mt-4 rounded-2xl border border-amber-300/30 bg-amber-300/10 px-3 py-3" aria-live="polite">
-                <div className="text-xs font-extrabold tracking-widest text-amber-200">{language==='tr'?'SOKAK İZLERİ · YILDIZLAR':'STREET TRAILS · STARS'}</div>
+              <div className="mt-4 rounded-xl border border-[#e0b53a] bg-[#fdf0c4] px-3 py-3" aria-live="polite">
+                <div className="text-xs font-extrabold tracking-widest text-[#7a5200]">{language==='tr'?'SOKAK İZLERİ · YILDIZLAR':'STREET TRAILS · STARS'}</div>
                 <div className="mt-2"><GeoStarRow count={stageAward?.current ?? getGeoStars('street','tour')} large animated={Boolean(stageAward?.gained)}/></div>
-                <p className="mt-2 text-[11px] text-slate-200">{language==='tr'?'Puanın %70/%80/%90 eşiklerini geçtikçe yıldız kazanırsın.':'Earn stars at 70/80/90% of the possible points.'}</p>
-                {stageAward?.newBadges.map(b=><p key={b.id} className="mt-2 rounded-lg bg-amber-300/10 p-2 text-xs font-bold text-amber-100">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</p>)}
+                <p className="mt-2 text-[12px] text-[#0b5a7d]">{language==='tr'?'Puanın %70/%80/%90 eşiklerini geçtikçe yıldız kazanırsın.':'Earn stars at 70/80/90% of the possible points.'}</p>
+                {stageAward?.newBadges.map(b=><p key={b.id} className="mt-2 rounded-lg bg-[#fdf0c4] p-2 text-xs font-bold text-[#7a5200]">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</p>)}
               </div>
-              <p className="mt-3 rounded-xl bg-white/5 px-3 py-2 text-xs leading-5 text-blue-100">{saveNote}</p>
-              <div aria-live="polite" className="mt-2 rounded-xl bg-white/5 p-3 text-xs text-blue-100">
+              <p className="mt-3 rounded-xl bg-[#e6edeb] px-3 py-2 text-xs leading-5 text-[#0b5a7d]">{saveNote}</p>
+              <div aria-live="polite" className="mt-2 rounded-xl bg-[#e6edeb] p-3 text-xs text-[#0b5a7d]">
                 {saveState==='saving'?t('Skorun dünya ligine kaydediliyor...'):saveState==='saved'?t('Dünya ve haftalık lige kaydedildi!'):
                   saveState==='offline'?t('Cihaz skorun saklandı. Dünya ligi için Supabase bağlantısı bekleniyor.'):
                   saveState==='error'?saveError:t('Skor kaydı hazırlanıyor...')}
@@ -455,15 +455,15 @@ export function StreetDetectiveScreen({
               </div>
             </section>
             <section className="street-card space-y-2 p-4">
-              {completed.map((row,i)=><div key={row.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs">
-                <span className="font-black text-amber-200">{i+1}.</span>
+              {completed.map((row,i)=><div key={row.id} className="flex items-center gap-2 rounded-xl border border-[#c3d0d2] bg-[#e6edeb] p-3 text-xs">
+                <span className="font-black text-[#7a5200]">{i+1}.</span>
                 <span className="min-w-0 flex-1 truncate">
                   {row.skipped?t('Görüntü açılamadı'):`${localizedCountryName(row.country,language)} · ${row.city}`}
                 </span>
-                <span className={row.correct?'font-bold text-emerald-200':'text-orange-200'}>
+                <span className={row.correct?'font-bold text-[#0b6b4f]':'text-[#a8321f]'}>
                   {row.skipped?t('Geçildi'):row.correct?t('Doğru'):t('Yanlış')}
                 </span>
-                <strong className="text-emerald-200">+{row.points.toLocaleString(language)}</strong>
+                <strong className="text-[#0b6b4f]">+{row.points.toLocaleString(language)}</strong>
               </div>)}
             </section>
             <button type="button" className="street-secondary w-full" onClick={()=>setShowRank(true)}>
@@ -476,11 +476,11 @@ export function StreetDetectiveScreen({
         ):loading?banner('Lisanslı fotoğraf arşivi kontrol ediliyor...'):
           !current?banner(error||'Doğrulanmış konum fotoğrafları hazırlanıyor.'):(
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
+            <div className="flex items-center justify-between rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-3 py-2">
               <span className="flex items-center gap-2 text-sm font-black">
-                <Globe2 className="h-4 w-4 text-emerald-200"/> {t('Tur')} {idx+1}/{STREET_ROUNDS} <span className="rounded-full bg-cyan-300/10 px-2 py-0.5 text-[10px] text-cyan-100">{current.source==='heritage'?'🏛️':current.source==='drone'&&!cityAlbum?'🚁':cityAlbum?'🏙️':'📷'} {current.source==='heritage'?(language==='tr'?'360° Tarihi Mekân':'360° Historic Site'):cityAlbum?(language==='tr'?'Şehir':'City'):current.source==='drone'?(language==='tr'?'Havadan':'Aerial'):(language==='tr'?'Sokak':'Street')}</span>
+                <Globe2 className="h-4 w-4 text-[#0b6b4f]"/> {t('Tur')} {idx+1}/{STREET_ROUNDS} <span className="rounded-full bg-[#dcedf2] px-2 py-0.5 text-[12px] text-[#0b5a7d]">{current.source==='heritage'?'🏛️':current.source==='drone'&&!cityAlbum?'🚁':cityAlbum?'🏙️':'📷'} {current.source==='heritage'?(language==='tr'?'360° Tarihi Mekân':'360° Historic Site'):cityAlbum?(language==='tr'?'Şehir':'City'):current.source==='drone'?(language==='tr'?'Havadan':'Aerial'):(language==='tr'?'Sokak':'Street')}</span>
               </span>
-              <span className="text-sm font-black tabular-nums text-[#ffda96]">
+              <span className="text-sm font-black tabular-nums text-[#7a5200]">
                 {score.toLocaleString(language)} {t('puan')}
               </span>
             </div>
@@ -488,8 +488,8 @@ export function StreetDetectiveScreen({
               {rounds.map((row,i)=>{
                 const done=completed[i];
                 return <span key={row.id+i} className={'h-1.5 flex-1 rounded-full '+(done
-                  ?(done.correct?'bg-emerald-300':'bg-orange-300')
-                  :i===idx?'street-step-now bg-[#ffda96]':'bg-white/15')}/>;
+                  ?(done.correct?'bg-[#0b6b4f]':'bg-[#d8432f]')
+                  :i===idx?'street-step-now bg-[#f6c945]':'bg-[#e6edeb]')}/>;
               })}
             </div>
 
@@ -511,12 +511,12 @@ export function StreetDetectiveScreen({
                         setError(message);
                       }}/>}
                   </div>
-                  <p className="px-2 py-2 text-[11px] text-blue-100/75">
+                  <p className="px-2 py-2 text-[12px] text-[#0b5a7d]">
                     {current.source==='heritage'?(language==='tr'?'360° görüntüyü parmağınla döndür, hangi ülkede olduğunu bul.':'Rotate the 360° view and find the country.'):cityAlbum?(language==='tr'?'Fotoğrafları kaydır; yapılardan ve simgelerden şehri bul.':'Swipe the photos and find the city from its landmarks.'):current.source==='drone'?(language==='tr'?'Hava görüntüsündeki araziyi ve yapıları incele.':'Explore the landscape and buildings from above.'):t('Fotoğrafı dört yönden incele; tam konuma yaklaşmaya çalış.')}
                   </p>
                 </div>
                 {hintsPanel()}
-                {error&&<p role="alert" className="text-xs text-orange-200">{t(error)}</p>}
+                {error&&<p role="alert" className="text-xs text-[#a8321f]">{t(error)}</p>}
                 <button type="button" disabled={!ready||busy||hintBusy}
                   onClick={()=>setPhase('guess')} className="street-primary w-full disabled:opacity-50">
                   <MapPin className="h-4 w-4"/> {t('Dünya haritasında konum seç')}
@@ -529,7 +529,7 @@ export function StreetDetectiveScreen({
               <>
                 <section className="street-card space-y-3 p-3">
                   <h2 className="text-base font-black">{t('Sence fotoğraf hangi ülkeden?')}</h2>
-                  <p className="text-xs leading-5 text-blue-100/75">
+                  <p className="text-xs leading-5 text-[#0b5a7d]">
                     {current.source==='heritage'?(language==='tr'?'Bu tarihî mekân hangi ülkede? Haritada ülkenin herhangi bir yerine dokun.':'Which country is this historic landmark in? Tap anywhere inside the country.'):t('Fotoğrafın gerçek konumuna yaklaşmaya çalış. Ülkeyi doğru bulursan ekstra puan kazanırsın.')}
                   </p>
                   <StreetWorldMap guess={guess} actual={null} onGuess={setGuess}/>
@@ -544,38 +544,38 @@ export function StreetDetectiveScreen({
                   </button>
                 </section>
                 {hintsPanel()}
-                {error&&<p role="alert" className="text-xs text-orange-200">{t(error)}</p>}
+                {error&&<p role="alert" className="text-xs text-[#a8321f]">{t(error)}</p>}
               </>
             )}
 
             {phase==='result'&&reveal&&(
               <section className="street-card space-y-3 p-5 text-center" aria-live="polite">
-                <div className="relative -mx-5 -mt-5 h-44 overflow-hidden rounded-t-[23px] bg-[#112b45]">
+                <div className="relative -mx-5 -mt-5 h-44 overflow-hidden rounded-t-[23px] bg-[#ffffff]">
                   <img src={streetPhotoUrl(current.media,'f')} alt="" decoding="async" className="h-full w-full object-cover"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#13294a] via-[#13294a]/45 to-transparent"/>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff] via-[#ffffff] to-transparent"/>
                   <div className="absolute inset-x-4 bottom-3 text-left">
-                    <p className="text-[26px] font-black leading-tight text-white">{localizedCountryName(reveal.country,language)}</p>
-                    <p className="text-sm font-bold text-blue-50">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
+                    <p className="text-[26px] font-black leading-tight text-[#16303f]">{localizedCountryName(reveal.country,language)}</p>
+                    <p className="text-sm font-bold text-[#0b5a7d]">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
                   </div>
-                  <span className={'street-stamp absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full '+(reveal.correct?'bg-emerald-300 text-[#10301f]':'bg-orange-300 text-[#3b1d08]')}>
+                  <span className={'street-stamp absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full '+(reveal.correct?'bg-[#0b6b4f] text-[#10301f]':'bg-[#d8432f] text-[#3b1d08]')}>
                     {reveal.correct?<CheckCircle2 className="h-7 w-7"/>:<XCircle className="h-7 w-7"/>}
                   </span>
                 </div>
                 <h2 className="text-xl font-black">
                   {reveal.correct?t('Ülkeyi doğru buldun!'):t('Ülke tahminin farklı çıktı.')}
                 </h2>
-                <p className="text-[32px] font-black text-amber-200">
+                <p className="text-[32px] font-black text-[#7a5200]">
                   +{reveal.points.toLocaleString(language)} {t('puan')}
                 </p>
-                <div className="space-y-1 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left text-xs text-blue-100">
+                <div className="space-y-1 rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-3 py-3 text-left text-xs text-[#0b5a7d]">
                   {reveal.km===null?<p>{language==='tr'?'360° tarihî mekân sorusu: sadece ülke doğruluğu puanlanır.':'Historic 360° question: only the country is scored.'}</p>:<p className="flex justify-between gap-2"><span>{t('Gerçek konuma uzaklığın')}</span><strong>{new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(reveal.km)} km</strong></p>}
                   {reveal.km!==null&&<p className="flex justify-between gap-2"><span>{t('Mesafe puanı')}</span><strong>+{reveal.distancePoints.toLocaleString(language)}</strong></p>}
-                  <p className="flex justify-between gap-2"><span>{reveal.km===null?(language==='tr'?'Doğru ülke puanı':'Country points'):t('Doğru ülke bonusu')}</span><strong className="text-emerald-200">+{reveal.countryBonus.toLocaleString(language)}</strong></p>
-                  {reveal.km!==null&&<p className="flex justify-between gap-2"><span>{t('İpucu puan kesintisi')}</span><strong className="text-orange-200">−{reveal.hintPenalty.toLocaleString(language)}</strong></p>}
+                  <p className="flex justify-between gap-2"><span>{reveal.km===null?(language==='tr'?'Doğru ülke puanı':'Country points'):t('Doğru ülke bonusu')}</span><strong className="text-[#0b6b4f]">+{reveal.countryBonus.toLocaleString(language)}</strong></p>
+                  {reveal.km!==null&&<p className="flex justify-between gap-2"><span>{t('İpucu puan kesintisi')}</span><strong className="text-[#a8321f]">−{reveal.hintPenalty.toLocaleString(language)}</strong></p>}
                 </div>
                 <StreetWorldMap guess={guess} actual={reveal.actual} onGuess={()=>{}} locked/>
-                <button type="button" onClick={()=>{setFactOpen(true);}} aria-haspopup="dialog" className="mx-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-cyan-200/50 bg-white/10 px-4 text-sm font-black text-cyan-100"><span className="text-lg" aria-hidden="true">ⓘ</span>{t('Ülke ve konum hakkında bilgi')}</button>
-                <p className="text-[11px] leading-5 text-blue-100/65">
+                <button type="button" onClick={()=>{setFactOpen(true);}} aria-haspopup="dialog" className="mx-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-[#9cc4d1] bg-[#e6edeb] px-4 text-sm font-black text-[#0b5a7d]"><span className="text-lg" aria-hidden="true">ⓘ</span>{t('Ülke ve konum hakkında bilgi')}</button>
+                <p className="text-[12px] leading-5 text-[#0b5a7d]">
                   {t('Görüntü:')} {reveal.credit.artist} · {reveal.credit.license} ·{' '}
                   <a href={reveal.credit.source} target="_blank" rel="noopener noreferrer"
                     className="underline underline-offset-2">{t('Kaynak / lisans')}</a>
@@ -590,17 +590,17 @@ export function StreetDetectiveScreen({
           </div>
         )}
         {phase==='result'&&reveal&&factOpen&&(
-          <div className="fixed inset-0 z-[180] flex items-center justify-center bg-[#071328]/90 p-4 backdrop-blur-sm" role="presentation" onClick={()=>setFactOpen(false)}>
-            <section role="dialog" aria-modal="true" aria-labelledby="streetFactTitle" onClick={e=>e.stopPropagation()} className="w-full max-w-md rounded-[23px] border border-amber-200/35 bg-gradient-to-b from-[#22445b] to-[#0b2037] p-5 shadow-2xl">
-              <div className="mb-3 flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-200"><span>✦ Globriva · {t('Keşif notu')}</span><button autoFocus type="button" aria-label={t('Kapat')} onClick={()=>setFactOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-xl">×</button></div>
+          <div className="fixed inset-0 z-[180] flex items-center justify-center gv-mask p-4 " role="presentation" onClick={()=>setFactOpen(false)}>
+            <section role="dialog" aria-modal="true" aria-labelledby="streetFactTitle" onClick={e=>e.stopPropagation()} className="w-full max-w-md rounded-xl border border-[#e0b53a] bg-gradient-to-b from-[#ffffff] to-[#ffffff] p-5 ">
+              <div className="mb-3 flex items-center justify-between text-xs font-black uppercase tracking-wider text-[#7a5200]"><span>✦ Globriva · {t('Keşif notu')}</span><button autoFocus type="button" aria-label={t('Kapat')} onClick={()=>setFactOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-[#c3d0d2] bg-[#e6edeb] text-xl">×</button></div>
               <h3 id="streetFactTitle" className="text-xl font-black">{localizedCountryName(reveal.country,language)}</h3>
-              <p className="mt-1 text-sm font-semibold text-cyan-200">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
-              <p className="mt-4 text-sm leading-6 text-blue-50">{t(reveal.fact)}</p>
-              <a href={reveal.credit.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs font-bold text-amber-200 underline">{t('Fotoğraf kaynağı ve lisansı')}</a>
+              <p className="mt-1 text-sm font-semibold text-[#0b5a7d]">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
+              <p className="mt-4 text-sm leading-6 text-[#0b5a7d]">{t(reveal.fact)}</p>
+              <a href={reveal.credit.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs font-bold text-[#7a5200] underline">{t('Fotoğraf kaynağı ve lisansı')}</a>
             </section>
           </div>
         )}
-        <p className="mt-5 text-center text-[11px] text-blue-200/65">
+        <p className="mt-5 text-center text-[12px] text-[#0b5a7d]">
           {language==='tr'?'Sokak ve şehir fotoğrafları · 5 karma konum sorusu':'Street and city photos · 5 mixed location questions'}
           {phase==='finish'?' · '+t('Cihaz rekorun:')+' '+getLocalStreetBest().toLocaleString(language):''}
         </p>

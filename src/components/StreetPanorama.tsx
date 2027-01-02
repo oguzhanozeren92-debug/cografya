@@ -156,31 +156,31 @@ export function StreetPanorama({
 
   return (
     <div className={fullscreen
-      ? 'fixed inset-0 z-[180] h-[100dvh] w-screen overflow-hidden bg-[#0c2946]'
-      : 'relative h-full w-full overflow-hidden rounded-[20px] bg-[#0c2946]'}>
+      ? 'fixed inset-0 z-[180] h-[100dvh] w-screen overflow-hidden bg-[#ffffff]'
+      : 'relative h-full w-full overflow-hidden rounded-xl bg-[#ffffff]'}>
       <div ref={container} className="h-full w-full" aria-label="360 derece panorama; parmağınla dönerek etrafına bak"/>
       {state==='loading'&&(
-        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end overflow-hidden bg-[#102c49] pb-6 text-center text-sm font-bold text-blue-100" role="status">
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-end overflow-hidden bg-[#ffffff] pb-6 text-center text-sm font-bold text-[#0b5a7d]" role="status">
           {round.media.mode==='multires'&&(
             <img src={round.media.base+'/fallback/f.jpg'} alt="" aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover opacity-60 blur-[3px]"
               draggable={false} decoding="async"/>
           )}
-          <span className="relative z-10 rounded-full bg-[#0b2341]/85 px-4 py-2">
+          <span className="relative z-10 rounded-full bg-[#ffffff] px-4 py-2">
             360° açılıyor...
           </span>
         </div>
       )}
       <button type="button"
         onClick={()=>setFullscreen(x=>!x)}
-        className={'absolute right-3 z-30 grid min-h-11 min-w-11 place-items-center rounded-xl border border-amber-200/50 bg-[#091c34]/90 text-amber-100 '+(fullscreen?'top-[max(18px,env(safe-area-inset-top))]':'top-3')}
+        className={'absolute right-3 z-30 grid min-h-11 min-w-11 place-items-center rounded-xl border border-[#e0b53a] bg-[#ffffff] text-[#7a5200] '+(fullscreen?'top-[max(18px,env(safe-area-inset-top))]':'top-3')}
         aria-label={fullscreen?'Panoramayı küçült':'Panoramayı tam ekrana büyüt'}>
         {fullscreen?<Minimize2 className="h-5 w-5"/>:<Maximize2 className="h-5 w-5"/>}
       </button>
       {state==='error'&&(
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#0c2946]/95 p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-[#ffba94]"/>
-          <p className="text-sm font-bold leading-6 text-blue-50">{failure}</p>
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#ffffff] p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-[#a8321f]"/>
+          <p className="text-sm font-bold leading-6 text-[#0b5a7d]">{failure}</p>
           <button type="button" className="street-primary w-full max-w-[260px]" onClick={()=>setRetry(n=>n+1)}>
             <RefreshCcw className="h-4 w-4"/> Tekrar dene
           </button>

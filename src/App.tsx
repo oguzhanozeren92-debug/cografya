@@ -1,6 +1,5 @@
 
 import { useGame } from '@/hooks/useGame';
-import { Stars } from '@/components/Stars';
 import { Globe } from '@/components/Globe';
 import { StartScreen } from '@/components/StartScreen';
 import { GlobrivaAwardsScreen, GlobrivaBottomNav, GlobrivaProfileScreen, type GlobrivaHomeTab } from '@/components/GlobrivaRewardsUI';
@@ -13,6 +12,7 @@ import { Capacitor } from '@capacitor/core';
 import { StreetDetectiveScreen } from '@/components/StreetDetectiveScreen';
 import { GeoDiscoveryScreen, type GeoDiscoveryMode } from '@/components/GeoDiscoveryScreen';
 import { HUD } from '@/components/HUD';
+import { CountryPhoto } from '@/components/CountryPhoto';
 import { QuestionPanel } from '@/components/QuestionPanel';
 import { GameOverScreen } from '@/components/GameOverScreen';
 import { WeeklyLeaderboardScreen } from '@/components/WeeklyLeaderboardScreen';
@@ -239,8 +239,7 @@ function App() {
   }, [game.phase,game.gameRunId]);
 
   return (
-    <div className="globriva-app-root relative min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-space-900">
-      <Stars />
+    <div className="globriva-app-root relative min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#ffffff]">
 
       <div className={showGlobe && game.phase !== 'gameover' ? "globriva-game-shell relative z-10 flex h-[100dvh] min-h-0 flex-col" : "relative z-10 flex min-h-screen flex-col"}>
         {showHUD && (
@@ -259,11 +258,12 @@ function App() {
                   phase={game.phase}
                   onSpinEnd={game.onSpinEnd}
                 />
+                {game.phase === 'feedback' && <CountryPhoto countryId={game.currentCountryId} overMap />}
               </div>
               {game.phase === 'locking' && (
                 <div className="atlas-geo-lock-notice pointer-events-none" role="status">
                   <span className="atlas-geo-lock-dot" />
-                  HEDEF BULUNDU
+                  {t('HEDEF BULUNDU')}
                   <span className="atlas-geo-lock-underline" />
                 </div>
               )}
@@ -310,20 +310,20 @@ function App() {
       </div>
 
       {exitConfirmOpen && showHUD && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#030817]/85 p-5 backdrop-blur-md"
+        <div className="fixed inset-0 z-[120] flex items-center justify-center gv-mask p-5 "
           role="presentation" onClick={() => setExitConfirmOpen(false)}>
           <section role="dialog" aria-modal="true" aria-labelledby="globriva-exit-title"
-            className="w-full max-w-sm rounded-[24px] border border-amber-200/30 bg-gradient-to-b from-[#1b2946] to-[#0b1229] p-6 text-center text-white shadow-[0_20px_70px_rgba(0,0,0,.7)]"
+            className="w-full max-w-sm rounded-xl border border-[#e0b53a] bg-gradient-to-b from-[#ffffff] to-[#ffffff] p-6 text-center text-[#16303f] "
             onClick={event => event.stopPropagation()}>
             <h2 id="globriva-exit-title" className="text-xl font-black">{t('Oyundan çıkılsın mı?')}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{t('Bu turdaki ilerlemen kaybolacak.')}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#0b5a7d]">{t('Bu turdaki ilerlemen kaybolacak.')}</p>
             <div className="mt-6 grid grid-cols-1 gap-2.5">
               <button type="button" autoFocus onClick={() => setExitConfirmOpen(false)}
-                className="min-h-12 rounded-xl bg-amber-400 px-4 py-3 font-extrabold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                className="min-h-12 rounded-xl bg-[#f6c945] px-4 py-3 font-extrabold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3d0d2]">
                 {t('Oyuna devam et')}
               </button>
               <button type="button" onClick={() => { game.quit(); setExitConfirmOpen(false); setRewardToast(null); setHomeTab('home'); }}
-                className="min-h-12 rounded-xl border border-white/20 bg-white/5 px-4 py-3 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                className="min-h-12 rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-4 py-3 font-bold text-[#16303f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3d0d2]">
                 {t('Ana menüye dön')}
               </button>
             </div>
@@ -400,10 +400,10 @@ function App() {
       )}
 
       {rewardToast && !showStart && (
-        <div className="geo-reward-toast fixed left-1/2 top-[calc(78px+env(safe-area-inset-top))] z-[90] w-[min(92vw,380px)] -translate-x-1/2 rounded-2xl border border-amber-300/50 bg-[#123d55]/95 px-4 py-3 text-center text-sm font-black text-amber-100 shadow-2xl backdrop-blur-xl" role="status">
-          <div className="text-2xl tracking-[.20em] text-amber-300" aria-hidden="true">{'★'.repeat(rewardToast.stars)}{'☆'.repeat(3-rewardToast.stars)}</div>
+        <div className="geo-reward-toast fixed left-1/2 top-[calc(78px+env(safe-area-inset-top))] z-[90] w-[min(92vw,380px)] -translate-x-1/2 rounded-xl border border-[#e0b53a] bg-[#ffffff] px-4 py-3 text-center text-sm font-black text-[#7a5200]  " role="status">
+          <div className="text-2xl  text-[#7a5200]" aria-hidden="true">{'★'.repeat(rewardToast.stars)}{'☆'.repeat(3-rewardToast.stars)}</div>
           {rewardToast.gained>0 && <span>+{rewardToast.gained} {language==='tr'?'yeni keşif yıldızı!':'new explorer stars!'} · {rewardToast.level==='easy'?(language==='tr'?'İlk Rota':'First Route'):rewardToast.level==='medium'?(language==='tr'?'Kıtalar Arası':'Across Continents'):(language==='tr'?'Dünya Turu':'World Tour')}</span>}
-          {rewardToast.badges.map(b=><div key={b.id} className="mt-1 text-xs text-cyan-100">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</div>)}
+          {rewardToast.badges.map(b=><div key={b.id} className="mt-1 text-xs text-[#0b5a7d]">{b.icon} {language==='tr'?'Yeni rozet: ':'New badge: '}{language==='tr'?b.tr:b.en}</div>)}
         </div>
       )}
       {navVisible && (
