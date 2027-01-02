@@ -552,7 +552,7 @@ export function StreetDetectiveScreen({
               <section className="street-card space-y-3 p-5 text-center" aria-live="polite">
                 <div className="relative -mx-5 -mt-5 h-44 overflow-hidden rounded-t-[23px] bg-[#ffffff]">
                   <img src={streetPhotoUrl(current.media,'f')} alt="" decoding="async" className="h-full w-full object-cover"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff] via-[#ffffff] to-transparent"/>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c222f]/60 to-transparent"/>
                   <div className="absolute inset-x-4 bottom-3 text-left">
                     <p className="text-[26px] font-black leading-tight text-[#16303f]">{localizedCountryName(reveal.country,language)}</p>
                     <p className="text-sm font-bold text-[#0b5a7d]">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>

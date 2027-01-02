@@ -163,7 +163,7 @@ export function StreetPhoto({
           </button>
 {fullscreen
             ? null
-            : <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-center gap-2 bg-gradient-to-t from-[#ffffff] to-transparent px-3 pb-2.5 pt-9">
+            : <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-center gap-2 bg-gradient-to-t from-[#0c222f] to-transparent px-3 pb-2.5 pt-9">
               {Array.from({length:totalPhotos},(_,i)=>(
                 <button key={i} type="button" onClick={()=>openFace(i)} aria-pressed={i===face}
                   aria-label={gallery?`${t('Fotoğraf')} ${i+1}/${totalPhotos}`:`${t(LABELS[i])} ${t('görünüş')}`}
