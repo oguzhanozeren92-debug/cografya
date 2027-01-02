@@ -1,31 +1,31 @@
 {
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T13:29:53.802Z",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T12:01:38.583Z",
   "targets": [
     {
-      "country": "Senegal",
-      "city": "Dakar",
+      "country": "Güney Afrika",
+      "city": "Cape Town",
       "region": "Africa",
-      "eligible": 4,
+      "eligible": 20,
       "new": 0
     },
     {
-      "country": "Kolombiya",
-      "city": "Cartagena",
+      "country": "Şili",
+      "city": "Santiago",
       "region": "South America",
-      "eligible": 15,
+      "eligible": 20,
       "new": 0
     },
     {
-      "country": "Japonya",
-      "city": "Kyoto",
+      "country": "Çin",
+      "city": "Pekin",
       "region": "East Asia",
       "eligible": 20,
       "new": 0
     },
     {
-      "country": "Singapur",
-      "city": "Singapur",
+      "country": "Tayland",
+      "city": "Bangkok",
       "region": "Southeast Asia",
       "eligible": 20,
       "new": 0
@@ -52,15 +52,15 @@
       "new": 0
     },
     {
-      "country": "Hollanda",
-      "city": "Amsterdam",
+      "country": "Andorra",
+      "city": "Andorra la Vella",
       "region": "Europe",
       "eligible": 20,
-      "new": 0
+      "new": 2
     },
     {
-      "country": "Kanada",
-      "city": "Toronto",
+      "country": "Meksika",
+      "city": "Mexico City",
       "region": "America",
       "eligible": 20,
       "new": 0
@@ -68,14 +68,73 @@
   ],
   "regionsSearched": 9,
   "rotation": "7 underserved regions + Europe + North America",
-  "newUniqueCandidates": 0,
+  "newUniqueCandidates": 2,
   "new360Candidates": 0,
-  "newGalleryCandidates": 0,
-  "totalSeen": 991,
-  "pendingReview": 991,
+  "newGalleryCandidates": 2,
+  "totalSeen": 993,
+  "pendingReview": 993,
   "uploadedNow": 0,
   "activatedNow": 0,
   "legalNotice": "Geotag + Commons licence checks are preliminary; no image is published until full editorial approval and actual R2 verification.",
   "warnings": [],
-  "newCandidates": []
+  "newCandidates": [
+    {
+      "key": "c4905400fb1ef8665d09a5f9",
+      "title": "File:Andorra (11656050973).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Andorra_(11656050973).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Andorra_%2811656050973%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Andorra_%2811656050973%29.jpg/500px-Andorra_%2811656050973%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "Andorra",
+      "citySearchHint": "Andorra la Vella",
+      "continent": "Europe",
+      "priorityRegion": "Europe",
+      "sourceCoordinates": {
+        "lat": 42.506872,
+        "lng": 1.522177
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Joao Carlos Medau from Campinas, Brazil",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "width": 2048,
+      "height": 1365,
+      "aspect": 1.5,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2027-01-02T12:01:38.583Z"
+    },
+    {
+      "key": "3e87b19051d572116a940013",
+      "title": "File:040 Sant Esteve (Andorra la Vella), campanar.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:040_Sant_Esteve_(Andorra_la_Vella),_campanar.JPG",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/040_Sant_Esteve_%28Andorra_la_Vella%29%2C_campanar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/040_Sant_Esteve_%28Andorra_la_Vella%29%2C_campanar.JPG/500px-040_Sant_Esteve_%28Andorra_la_Vella%29%2C_campanar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "countrySearchHint": "Andorra",
+      "citySearchHint": "Andorra la Vella",
+      "continent": "Europe",
+      "priorityRegion": "Europe",
+      "sourceCoordinates": {
+        "lat": 42.50722,
+        "lng": 1.52167
+      },
+      "sourceDistanceKm": 0,
+      "photographer": "Enfo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 1600,
+      "height": 1200,
+      "aspect": 1.333,
+      "suggestedMode": "drone-gallery-photo",
+      "status": "pending_visual_and_location_review",
+      "locationVerified": false,
+      "visualReviewed": false,
+      "projectionVerified": false,
+      "licenceAttributionReviewed": false,
+      "firstSeen": "2027-01-02T12:01:38.583Z"
+    }
+  ]
 }
