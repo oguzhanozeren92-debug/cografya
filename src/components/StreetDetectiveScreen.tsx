@@ -552,10 +552,10 @@ export function StreetDetectiveScreen({
               <section className="street-card space-y-3 p-5 text-center" aria-live="polite">
                 <div className="relative -mx-5 -mt-5 h-44 overflow-hidden rounded-t-[23px] bg-[#ffffff]">
                   <img src={streetPhotoUrl(current.media,'f')} alt="" decoding="async" className="h-full w-full object-cover"/>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c222f]/60 to-transparent"/>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c222f] via-[#0c222f]/40 to-transparent"/>
                   <div className="absolute inset-x-4 bottom-3 text-left">
-                    <p className="text-[26px] font-black leading-tight text-[#16303f]">{localizedCountryName(reveal.country,language)}</p>
-                    <p className="text-sm font-bold text-[#0b5a7d]">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
+                    <p className="text-[26px] font-black leading-tight text-white">{localizedCountryName(reveal.country,language)}</p>
+                    <p className="text-sm font-bold text-white">{reveal.city?reveal.city+' · ':''}{t(reveal.title)}</p>
                   </div>
                   <span className={'street-stamp absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-full '+(reveal.correct?'bg-[#0b6b4f] text-[#10301f]':'bg-[#d8432f] text-[#3b1d08]')}>
                     {reveal.correct?<CheckCircle2 className="h-7 w-7"/>:<XCircle className="h-7 w-7"/>}
