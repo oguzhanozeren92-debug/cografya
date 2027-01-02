@@ -39,43 +39,22 @@ export function StartScreen({
   const [name, setName] = useState(playerName);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [queuedMode, setQueuedMode] = useState<GameMode | null>(null);
-  const [queuedStreet, setQueuedStreet] = useState(false);
-  const [queuedGeoMode,setQueuedGeoMode] = useState<'nature'|'islands'|'borders'|null>(null);
+  // Ad henüz kaydedilirken seçilen oyun; kayıt bitince açılır (ref: geç gelen dokunuş da yakalanır).
+  const queuedGame = useRef<(() => void) | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const completed = loadDailyProgress(getDailyDate()).answers.length;
   const found = getDiscoveredCountries().length;
   const canPlay = Boolean(playerName) && !editing;
 
-  const startOrAskName = (mode: GameMode) => {
-    if (!canPlay) {
-      setQueuedMode(mode);
-      setEditing(true);
-      nameInputRef.current?.focus();
-      return;
-    }
-    onStart(mode);
+  const play = (run: () => void) => {
+    if (canPlay) { run(); return; }
+    queuedGame.current = run;
+    setEditing(true);
+    nameInputRef.current?.focus();
   };
-
-  const startStreet = () => {
-    if (!canPlay) {
-      setQueuedStreet(true);
-      setEditing(true);
-      nameInputRef.current?.focus();
-      return;
-    }
-    onStreet();
-  };
-
-  const startGeoDiscovery = (mode: 'nature'|'islands'|'borders') => {
-    if (!canPlay) {
-      setQueuedGeoMode(mode);
-      setEditing(true);
-      nameInputRef.current?.focus();
-      return;
-    }
-    onGeoDiscovery(mode);
-  };
+  const startOrAskName = (mode: GameMode) => play(() => onStart(mode));
+  const startStreet = () => play(onStreet);
+  const startGeoDiscovery = (mode: 'nature'|'islands'|'borders') => play(() => onGeoDiscovery(mode));
 
   const save = async () => {
     if (!name.trim() || busy) return;
@@ -83,19 +62,9 @@ export function StartScreen({
     try {
       await onNameChange(name.trim());
       setEditing(false);
-      if (queuedMode) {
-        const mode = queuedMode;
-        setQueuedMode(null);
-        onStart(mode);
-      }
-      if (queuedStreet) {
-        setQueuedStreet(false);
-        onStreet();
-      }
-      if (queuedGeoMode) {
-        onGeoDiscovery(queuedGeoMode);
-        setQueuedGeoMode(null);
-      }
+      const run = queuedGame.current;
+      queuedGame.current = null;
+      run?.();
       setError('');
     } catch {
       setError(t('Takma ad kaydedilemedi. Lütfen tekrar dene.'));
