@@ -123,7 +123,7 @@ export function QuestionPanel({
           {options.map((option, index) => {
             const selected = selectedAnswer === option;
             const correct = option === correctAnswer;
-            let classes = 'option-btn';
+            let classes = 'option-btn gv-opt-' + index;
             if (isFeedback) classes += correct ? (selected ? ' option-btn-correct option-btn-correct-picked' : ' option-btn-correct') : selected ? ' option-btn-wrong' : ' option-btn-disabled';
             return (
               <div key={option} className="relative min-w-0">

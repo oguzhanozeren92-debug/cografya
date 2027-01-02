@@ -127,31 +127,45 @@ const currentShapePath=(featureId?:string)=>{
  // Silüet sorusunda ayrıntılı (1:50m) kıyı çizgisi; dünya haritasında 110m yeterli.
  const obj=featureId?((islandShapes as Record<string,unknown>)[featureId]??shapeById.get(featureId)):undefined;
  if(!obj)return '';
- const p=geoMercator().fitExtent([[90,30],[710,378]],obj as never);
+ // Önce ülkeyi ortala: 180. meridyeni aşan ülkeler (Yeni Zelanda, Fiji) yoksa nokta kadar kalıyor.
+ const p=geoMercator().rotate([-geoCentroid(obj as never)[0],0]).fitExtent([[90,30],[710,378]],obj as never);
  return geoPath(p)(obj as never)||'';
+};
+// Yakın noktaların harfleri üst üste binmesin; kayan harf gerçek yerine çizgiyle bağlanır.
+const spreadMarkers=(points:[number,number][]):[number,number][]=>{
+ const out=points.map(p=>[...p] as [number,number]),gap=86;
+ for(let step=0;step<80;step++)for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){
+   let dx=out[j][0]-out[i][0],dy=out[j][1]-out[i][1],d=Math.hypot(dx,dy);
+   if(d>=gap)continue;
+   if(d<1){dx=1;dy=0.3*(j-i);d=Math.hypot(dx,dy)}
+   const push=(gap-d)/2+0.5;
+   out[i]=[out[i][0]-dx/d*push,out[i][1]-dy/d*push];out[j]=[out[j][0]+dx/d*push,out[j][1]+dy/d*push];
+   for(const k of [i,j])out[k]=[Math.min(755,Math.max(45,out[k][0])),Math.min(375,Math.max(45,out[k][1]))];
+ }
+ return out;
 };
 function WorldMap({round,onAnswer,picked}: {round:Round;onAnswer:(id:string)=>void;picked:string|null}){
  const isNature=round.options.every(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lon));
- return <div className="relative my-4 overflow-hidden rounded-xl border border-[#9cc4d1] bg-[#ffffff] " style={{aspectRatio:'800 / 420'}}>
+ const real=isNature?round.options.map(o=>worldProjection([o.lon!,o.lat!])||[0,0]) as [number,number][]:[];
+ const shown=spreadMarkers(real);
+ return <><div className="relative mt-4 overflow-hidden rounded-xl border border-[#9cc4d1] bg-[#ffffff] " style={{aspectRatio:'800 / 420'}}>
    <svg viewBox="0 0 800 420" role="img" aria-label="Natural Earth dünya haritası" className="absolute inset-0 h-full w-full">
-     <defs><linearGradient id="geo-new-ocean" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#a9d6e0"/><stop offset="1" stopColor="#a9d6e0"/></linearGradient></defs>
+     <defs><linearGradient id="geo-new-ocean" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#2f8fc4"/><stop offset="1" stopColor="#2f8fc4"/></linearGradient></defs>
      <rect x="0" y="0" width="800" height="420" fill="url(#geo-new-ocean)"/>
-     <path d={worldShape} fill="#f4f5ef" stroke="#9fb0a6" strokeWidth={0.55}/>
+     <path d={worldShape} fill="#b9d99f" stroke="#5d7480" strokeWidth={0.55}/>
+     {real.map((p,i)=>Math.hypot(p[0]-shown[i][0],p[1]-shown[i][1])>6&&<g key={i}><line x1={p[0]} y1={p[1]} x2={shown[i][0]} y2={shown[i][1]} stroke="#16303f" strokeWidth={3}/><circle cx={p[0]} cy={p[1]} r={7} fill="#f6c945" stroke="#16303f" strokeWidth={3}/></g>)}
      {round.featureId && !isNature && shapeById.get(round.featureId) && <path d={worldPath(shapeById.get(round.featureId) as never)||''} fill="#d8432f" stroke="#8c2415" strokeWidth={1.8}/>}
    </svg>
    {isNature&&round.options.map((opt,i)=>{
-     const projected=worldProjection([opt.lon!,opt.lat!]);
-     if(!projected)return null;
+     const projected=shown[i];
      const chosen=picked!==null,cl=chosen?(opt.id===round.answer?'bg-[#0b6b4f] border-white text-white':opt.id===picked?'bg-[#a8321f] border-white text-white':'bg-[#8fa3ad] border-white text-white'):'bg-[#f6c945] border-[#c3d0d2] text-[#1d2930]';
      return <button key={opt.id} type="button" disabled={chosen} onClick={()=>onAnswer(opt.id)}
        aria-label={'Harita noktası '+String.fromCharCode(65+i)} style={{left:(projected[0]/800*100)+'%',top:(projected[1]/420*100)+'%'}}
        className={'absolute z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-xs font-black  shadow-black/60 sm:h-10 sm:w-10 '+cl}>
        {String.fromCharCode(65+i)}</button>;
    })}
-   <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-[#ffffff] px-2 py-1 text-[12px] font-bold text-[#16303f]">
-     Natural Earth · 1:110m {isNature?'· yaklaşık konumlar':''}
    </div>
- </div>;
+   <p className="mb-4 mt-1 text-right text-[12px] text-[#16303f]">Natural Earth · 1:110m</p></>;
 }
 export function GeoDiscoveryScreen({mode,onClose,onGameComplete}:{
   mode:GeoDiscoveryMode;onClose:()=>void;onGameComplete?:()=>void;
@@ -207,14 +221,14 @@ export function GeoDiscoveryScreen({mode,onClose,onGameComplete}:{
  },[picked,infoOpen,infoRead,index,finished,round,score,best,key]);
  const source=round?.source||NATURE_SOURCE;
  const learningNote = round ? getGeoDiscoveryNote(mode,round.answer,round.featureId,language) : null;
- return <div className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#f4f5ef] text-[#16303f]" role="dialog" aria-modal="true" aria-label={t(config.tr)}>
+ return <div className={`gv-geo gv-geo-${mode} fixed inset-0 z-[100] overflow-y-auto overscroll-contain text-[#16303f]`} role="dialog" aria-modal="true" aria-label={t(config.tr)}>
   <div className="mx-auto min-h-[100dvh] w-full max-w-[650px] px-4 pb-[calc(28px+env(safe-area-inset-bottom))] pt-[calc(16px+env(safe-area-inset-top))] sm:px-6">
-   <header className="mb-5 flex items-center justify-between gap-3">
+   <header className="gv-geo-top mb-5 flex items-center justify-between gap-3">
      <button type="button" onClick={()=>{if(level!==null){setLevel(null);setPicked(null);setInfoOpen(false)}else onClose()}} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-3 text-xs font-bold"><ArrowLeft size={16}/>{t('GERİ')}</button>
      <span className="text-sm font-black tracking-tight text-[#7a5200]">Glo<span className="text-[#16303f]">briva</span></span>
      <span className="rounded-full border border-[#e0b53a] bg-[#fdf0c4] px-3 py-2 text-[12px] font-black text-[#7a5200]">{t('YENİ KEŞİF')}</span>
    </header>
-   <div className="mb-4 flex items-center gap-3">
+   <div className="gv-geo-title mb-4 flex items-center gap-3">
      <span className="grid h-14 w-14 place-items-center rounded-xl border border-[#e0b53a] bg-[#fdf0c4] text-3xl">{config.icon}</span>
      <div><p className="text-[12px] font-extrabold uppercase  text-[#7a5200]">ATLAS / {t('HARİTA OYUNU')}</p>
        <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{t(config.tr)}</h1></div>
@@ -301,10 +315,10 @@ export function GeoDiscoveryScreen({mode,onClose,onGameComplete}:{
        <div className="flex items-center justify-between gap-3 text-xs font-bold text-[#0b5a7d]"><span>{(['',t('Kolay'),t('Orta'),t('Zor')])[level]} · {index+1}/{rounds.length}</span><span>{score} {t('puan')}</span></div>
        <div className="my-3 h-1.5 overflow-hidden rounded-full bg-[#e6edeb]"><div className="h-full rounded-full bg-[#f6c945]" style={{width:(index/rounds.length*100)+'%'}}/></div>
        <h2 className="my-4 text-lg font-black leading-7">{tr?round.prompt:(round.promptEn||round.prompt)}</h2>
-       {mode==='islands'?<div className="relative my-4 h-[230px] overflow-hidden rounded-xl border border-[#7fb4c2] bg-[#a9d6e0] sm:h-[300px]">
+       {mode==='islands'?<div className="relative my-4 h-[230px] overflow-hidden rounded-xl border border-[#7fb4c2] bg-[#2f8fc4] sm:h-[300px]">
          <svg viewBox="0 0 800 420" className="h-full w-full" role="img" aria-label="Natural Earth gerçek ülke silueti">
-           <path d={currentShapePath(round.featureId)} fill="#f4f5ef" stroke="#5c7a6b" strokeWidth={2}/>
-         </svg><span className="absolute bottom-2 left-3 text-[12px] font-bold text-[#16303f]">Natural Earth · 50m</span></div>
+           <path d={currentShapePath(round.featureId)} fill="#f7d774" stroke="#7a5200" strokeWidth={2}/>
+         </svg><span className="absolute bottom-2 left-3 text-[12px] font-bold text-white">Natural Earth · 50m</span></div>
          :<WorldMap round={round} onAnswer={answer} picked={picked}/>}
        {mode==='nature'&&<p className="mb-3 text-center text-[12px] font-bold text-[#0b5a7d]">{t('Haritadaki A–D noktalarından birine dokun.')}</p>}
        {mode!=='nature'&&<div className="grid grid-cols-1 gap-2">{round.options.map(opt=>{

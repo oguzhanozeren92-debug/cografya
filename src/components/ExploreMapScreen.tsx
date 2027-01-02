@@ -62,7 +62,7 @@ export function ExploreMapScreen({ onClose, onDaily }: Props) {
         <div className="relative overflow-hidden rounded-xl border border-[#c3d0d2] bg-[#ffffff]">
           <svg viewBox="0 0 900 470" className="w-full select-none" role="img" aria-label={`${t('Dünya')} ${t('Haritam')}: ${earned.length} ${t('ülke keşfedildi')}`}>
             <defs>
-              <radialGradient id="mapSea" cx="50%" cy="45%" r="65%"><stop stopColor="#a9d6e0" /><stop offset="1" stopColor="#a9d6e0" /></radialGradient>
+              <radialGradient id="mapSea" cx="50%" cy="45%" r="65%"><stop stopColor="#2f8fc4" /><stop offset="1" stopColor="#2f8fc4" /></radialGradient>
               <filter id="discoveryGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
             <rect x="0" y="0" width="900" height="470" fill="url(#mapSea)" />
@@ -75,14 +75,14 @@ export function ExploreMapScreen({ onClose, onDaily }: Props) {
                 const valid = Boolean(COUNTRY_DATA[id]);
                 const unlocked = discoveredSet.has(id);
                 const active = selected === id;
-                return <path key={id + i} d={geometry} fill={active ? '#f6c945' : unlocked ? '#0b6b4f' : valid ? '#f4f5ef' : '#e2e6dd'} stroke={active ? '#16303f' : unlocked ? '#074634' : '#9fb0a6'} strokeWidth={active ? 1.9 : .68} opacity={valid ? 1 : .65} className={valid ? 'cursor-pointer transition-colors duration-300' : ''}
+                return <path key={id + i} d={geometry} fill={active ? '#d8281c' : unlocked ? '#f7b733' : valid ? '#e9efdc' : '#e2e6dd'} stroke={active ? '#16303f' : unlocked ? '#7a5200' : '#9fb0a6'} strokeWidth={active ? 1.9 : .68} opacity={valid ? 1 : .65} className={valid ? 'cursor-pointer transition-colors duration-300' : ''}
                   onClick={() => { if (valid) setSelected(id); }}>
                     {valid && <title>{localizedCountryById(id,language)} · {t(unlocked ? 'Keşfedildi' : 'Keşfedilmedi')}</title>}
                   </path>;
               })}
             </g>
           </svg>
-          <div className="absolute bottom-2 left-2 flex flex-wrap gap-2 rounded-lg bg-[#ffffff] px-3 py-2 text-[12px] font-bold text-[#0b5a7d]"><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-[#0b6b4f]" / >{t('Keşfedilen')}</span><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm border border-[#9fb0a6] bg-[#f4f5ef]" / >{t('Bekleyen')}</span></div>
+          <div className="absolute bottom-2 left-2 flex flex-wrap gap-2 rounded-lg bg-[#ffffff] px-3 py-2 text-[12px] font-bold text-[#0b5a7d]"><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm bg-[#f7b733]" / >{t('Keşfedilen')}</span><span className="flex items-center gap-1"><i className="h-2.5 w-2.5 rounded-sm border border-[#9fb0a6] bg-[#f4f5ef]" / >{t('Bekleyen')}</span></div>
           <div className="absolute right-2 top-2 flex flex-col gap-1"><button onClick={() => setZoom(z => Math.min(2.5, Math.round((z + .5) * 10) / 10))} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffffff] text-[#16303f]" aria-label={t("Haritayı yakınlaştır")}><ZoomIn className="h-4 w-4" /></button><button onClick={() => setZoom(z => Math.max(1, Math.round((z - .5) * 10) / 10))} className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ffffff] text-[#16303f]" aria-label={t("Haritayı uzaklaştır")}><ZoomOut className="h-4 w-4" /></button></div>
         </div>
         <p className="mt-3 text-center text-[12px] text-[#0b5a7d]">{t('Ülkeye dokunarak bilgi kartını açabilirsin. Haritayı + / − ile yakınlaştır.')}</p>

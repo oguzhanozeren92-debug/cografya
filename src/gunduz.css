@@ -2,7 +2,7 @@
    Renkler basılı yol haritasından: kara, su, park, otoyol sarısı ve tabela yeşili.
    Parlama, uzay zemini ve renk geçişi yok; fotoğraflar gerçek. */
 :root{
-  --gv-land:#f4f5ef;--gv-water:#c9e4ea;--gv-ink:#16303f;--gv-muted:#4a5f6d;--gv-line:#c3d0d2;
+  --gv-land:#f4f5ef;--gv-water:#176f99;--gv-ink:#16303f;--gv-muted:#4a5f6d;--gv-line:#c3d0d2;
   --gv-sign:#0b6b4f;--gv-road:#f6c945;--gv-pin:#d8432f;--gv-park:#d3e6c6;--gv-card:#fff;
 }
 html,body,#root{background:var(--gv-water)}
@@ -96,3 +96,62 @@ span[class*="bg-[#d8432f]"],div[class*="bg-[#d8432f]"]:not(:has(*)){color:#fff!i
 .gv-country figcaption{display:block}.gv-country strong,.gv-country small{display:block;line-height:1.3}
 span[class*="bg-[#0b6b4f]"],div[class*="bg-[#0b6b4f]"]{color:#fff}
 div[class*="bg-[#0b6b4f]"]>svg,span[class*="bg-[#0b6b4f]"]>svg{color:#fff!important}
+
+/* ══ Renkli sürüm: okyanus mavisi zemin, her oyuna kendi rengi ══ */
+.gv-home,.gv-home .gv-heading{color:#fff}
+.gv-home .gv-foot,.gv-home .gv-offline{color:#e4f3fa}
+.gv-chip,.gv-hero-rank,.gv-rows,.gv-name{color:var(--gv-ink)}
+.gv-hero-rank{background:#ffe08a}
+.gv-daily{background:#ffc933;color:var(--gv-ink)}
+.gv-tile{color:#fff;background:var(--c)}
+.gv-tile small{color:#fff}
+.gv-tile-flags{--c:#c8372d}.gv-tile-clues{--c:#6a46a8}.gv-tile-nature{--c:#2f7a3d}
+.gv-tile-islands{--c:#00788a}.gv-tile-borders{--c:#b4530f}.gv-tile-explore{--c:#2b55b5}
+.gv-rows{display:grid;gap:10px;background:none;border-radius:0}
+.gv-rows button{border-radius:14px;color:#fff}.gv-rows button+button{border-top:0}
+.gv-rows button small{color:#fff}.gv-rows button>svg:first-child{color:inherit}
+.gv-rows button:nth-child(1){background:#b8336a}.gv-rows button:nth-child(2){background:#0b6b4f}.gv-rows button:nth-child(3){background:#2b55b5}
+
+/* dönen dünya: arkada gerçek Samanyolu */
+.gv-space{background:#05070f url(/home/uzay.webp) center/cover no-repeat}
+.gv-space .atlas-geo-flow-quiz .atlas-geo-world-frame{border-color:#9fd8f255!important;background:transparent!important}
+
+/* şıklar: her birinin kenarı ayrı renk */
+.option-btn{border-width:1px 1px 1px 7px!important}
+.gv-opt-0:not(.option-btn-correct):not(.option-btn-wrong){border-left-color:#c8372d!important}
+.gv-opt-1:not(.option-btn-correct):not(.option-btn-wrong){border-left-color:#2b55b5!important}
+.gv-opt-2:not(.option-btn-correct):not(.option-btn-wrong){border-left-color:#f0a800!important}
+.gv-opt-3:not(.option-btn-correct):not(.option-btn-wrong){border-left-color:#6a46a8!important}
+.flag-stage{background:#dff1f8!important;border:0!important}.flag-stage>div{background:#fff!important}
+.clue-stage{background:#eee6f8!important;border-color:#c9b3e0!important}
+
+/* harita oyunları ve iç ekranlar */
+.globriva-screen:not(.gv-home),.globriva-awards-screen,main.fixed.inset-0{background:#dff1f8!important}
+.gv-geo{--c:#2f7a3d;background:#e6f3e2}.gv-geo-islands{--c:#00788a;background:#def3f4}.gv-geo-borders{--c:#b4530f;background:#fdeee0}
+.gv-geo-title{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--c);color:#fff}
+.gv-geo-title p{color:#fff!important}
+.daily-hero{background:#ffc933!important;border:0!important}.daily-hero::after{display:none}
+.daily-hero :is(h1,h1 *,p,div,svg){color:var(--gv-ink)!important}
+.explore-hero{background:#2b55b5!important;border:0!important}.explore-hero::after{display:none}
+.explore-hero :is(h1,h1 *,p,strong,strong *,div,svg,span){color:#fff!important}
+.weekly-hero{background:#0b6b4f!important;border:0!important}.weekly-hero-shine{display:none}
+.weekly-hero :is(h1,p){color:#fff!important}.weekly-hero .weekly-gold-text{-webkit-text-fill-color:#ffd75e!important}
+.globriva-awards-screen section:first-child{background:#6a46a8!important;border:0!important}
+.globriva-awards-screen section:first-child>div[aria-hidden]{display:none}
+.globriva-awards-screen section:first-child>:is(h1,p,div:not(.grid)),.globriva-awards-screen section:first-child>div:not(.grid) *{color:#fff!important}
+.globriva-awards-screen section:first-child .grid>div:nth-child(1){background:#ffe08a}
+.globriva-awards-screen section:first-child .grid>div:nth-child(2){background:#bfe6c5}
+.globriva-awards-screen section:first-child .grid>div:nth-child(3){background:#ffd0bd}
+.gv-home :is(.gv-chip,.gv-hero-rank,.gv-daily){color:var(--gv-ink)}
+.gv-home .gv-name button{color:#fff}
+.daily-hero{background:#05070f!important}
+.daily-hero :is(h1,h1 *,p,div,svg){color:#fff!important}
+.daily-hero h1 span{color:#ffc933!important}
+.daily-hero .daily-chip,.daily-hero .daily-chip svg{color:var(--gv-ink)!important}
+.clue-stage .clue-stage-glow{display:none}.clue-question-panel .clue-stage{background:#eee6f8!important}
+main.fixed.inset-0:not(.globriva-awards-screen) .grid-cols-3>div:nth-child(1){background:#ffe08a}
+main.fixed.inset-0:not(.globriva-awards-screen) .grid-cols-3>div:nth-child(2){background:#bfe6c5}
+main.fixed.inset-0:not(.globriva-awards-screen) .grid-cols-3>div:nth-child(3){background:#ffd0bd}
+.atlas-globe-country-target{fill:#d8281c!important;stroke:#fff!important;stroke-width:3px}
+/* uzay siyahında telefonun koyu saat yazısı okunsun */
+.gv-space::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#3a9bc0;z-index:60;pointer-events:none}

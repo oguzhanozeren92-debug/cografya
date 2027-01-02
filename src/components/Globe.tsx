@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, TouchEvent, WheelEvent } from 'react';
 import { geoOrthographic, geoPath, geoGraticule10, geoCentroid } from 'd3-geo';
-import { feature } from 'topojson-client';
+import { feature, neighbors } from 'topojson-client';
 import worldData from 'world-atlas/countries-110m.json';
 import type { GamePhase } from '@/types';
 
@@ -43,6 +43,20 @@ function travelProgress(t: number): number {
   const s = (t - coastUntil) / (1 - coastUntil);
   return coastShare + (1 - coastShare) * (1 - Math.pow(1 - s, 3));
 }
+
+// Okul atlası gibi: komşu ülkeler farklı renkte (kırmızı hedefe ayrıldı).
+const MAP_COLORS = ['#f7d774', '#a8d08d', '#f4b183', '#c9b3e0', '#8fd0c4', '#f3c6cf'];
+const countryColors = (() => {
+  const near = neighbors((topo.objects.countries as { geometries: unknown[] }).geometries as never);
+  const picked: number[] = [];
+  near.forEach((list, index) => {
+    const used = new Set(list.map(n => picked[n]));
+    let c = index % MAP_COLORS.length;
+    for (let k = 0; used.has(c) && k < MAP_COLORS.length; k++) c = (c + 1) % MAP_COLORS.length;
+    picked[index] = c;
+  });
+  return picked.map(c => MAP_COLORS[c]);
+})();
 
 export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
   const [rotation, setRotation] = useState<Rotation>([0, -20]);
@@ -207,21 +221,21 @@ export const Globe = ({ targetId, phase, onSpinEnd }: GlobeProps) => {
           if (event.touches.length === 1) handleStart(event.touches[0].clientX, event.touches[0].clientY);
         }}
         onTouchMove={handleTouchMove} onTouchEnd={handleEnd}>
-        <circle cx={SIZE / 2} cy={SIZE / 2} r={scale} fill="#a9d6e0" stroke="#7fb4c2" strokeWidth="3" />
-        <path d={pathGenerator(graticule) || ''} fill="none" stroke="#8fc3d0" strokeWidth="0.6" />
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={scale} fill="#2f8fc4" stroke="#9fd8f2" strokeWidth="3" />
+        <path d={pathGenerator(graticule) || ''} fill="none" stroke="#58a9d4" strokeWidth="0.6" />
         {countries.map((country, index) => {
           const d = pathGenerator(country as never);
           if (!d) return null;
           const selected = highlight && String(country.id) === String(targetId);
           return <path key={country.id ?? index} d={d}
-            fill={selected ? '#d8432f' : '#f4f5ef'}
-            stroke={selected ? '#8c2415' : '#9fb0a6'}
-            strokeWidth={selected ? 1.8 : 0.8}
+            fill={selected ? '#d8281c' : countryColors[index]}
+            stroke={selected ? '#ffffff' : '#5d7480'}
+            strokeWidth={selected ? 3 : 0.8}
             className={selected ? 'atlas-globe-country-target' : 'transition-colors duration-300'} />;
         })}
         {phase === 'locking' && targetCenter && (
           <g className="atlas-globe-reticle" transform={`translate(${targetCenter[0]} ${targetCenter[1]})`}
-            fill="none" stroke="#16303f" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
+            fill="none" stroke="#ffffff" strokeWidth="2.4" pointerEvents="none" aria-hidden="true">
             <circle className="atlas-globe-reticle-ring" r="35" />
             <circle r="12" strokeWidth="1.3" opacity=".9" />
             <path d="M -53 0 H -26 M 26 0 H 53 M 0 -53 V -26 M 0 26 V 53" />

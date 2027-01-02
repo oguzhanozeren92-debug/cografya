@@ -194,7 +194,7 @@ export function GlobrivaVersusScreen({ playerName, initialInviteCode = '', onNam
 
   return (
     <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#f4f5ef] text-[#16303f]">
-      <div className="pointer-events-none absolute inset-0 bg-[#ffffff]" />
+      <div className="pointer-events-none absolute inset-0 bg-[#fbe4ee]" />
       <main className="relative mx-auto w-full max-w-xl px-4 pb-12 sm:px-6" style={{paddingTop:Capacitor.isNativePlatform()?'calc(max(env(safe-area-inset-top, 0px), 48px) + 16px)':'calc(env(safe-area-inset-top, 0px) + 20px)'}}>
         <header className="mb-5 flex min-w-0 items-center justify-between gap-2.5">
           <button type="button" onClick={leave} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#c3d0d2] bg-[#e6edeb] px-3 py-2 text-xs font-bold sm:text-sm">
